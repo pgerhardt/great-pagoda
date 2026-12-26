@@ -1,0 +1,26 @@
+[
+  {
+    "order": 4,
+    "00_locked": 32,
+    "01_locked": 32,
+    "10_open": 32,
+    "11_locked": 32,
+    "first_poses": 256
+  },
+  {
+    "order": 5,
+    "00_locked": 128,
+    "01_locked": 128,
+    "10_open": 128,
+    "11_locked": 128,
+    "first_poses": 1024
+  },
+  {
+    "order": 6,
+    "00_locked": 512,
+    "01_locked": 512,
+    "10_open": 512,
+    "11_locked": 512,
+    "first_poses": 4096
+  }
+]

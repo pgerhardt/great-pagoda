@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Counting assemblies and release sites in the Great Pagoda burr"
+authors:
+  - family-names: Gerhardt
+    given-names: Paul Michael
+    website: https://pmg.dev
+version: "1.0.0"
+repository-code: "https://github.com/pgerhardt/great-pagoda"
+url: "https://github.com/pgerhardt/great-pagoda/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Counting assemblies and release sites in the Great Pagoda burr"
+  authors:
+    - family-names: Gerhardt
+      given-names: Paul Michael
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/pgerhardt/great-pagoda/releases/tag/v1.0.0"

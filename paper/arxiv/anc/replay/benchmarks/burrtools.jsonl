@@ -1,0 +1,10 @@
+{"engine": "burrtools", "order": 1, "mode": "geometry", "count": 2, "seconds": 0.00039657484740018845, "iterations": 4, "rss_kib": 20616}
+{"engine": "burrtools", "order": 1, "mode": "translate", "count": 0, "seconds": 0.0002627340145409107, "iterations": 4, "rss_kib": 20872}
+{"engine": "burrtools", "order": 1, "mode": "fast", "count": 0, "seconds": 0.791009449865669, "iterations": 4, "rss_kib": 31776}
+{"engine": "burrtools", "order": 2, "mode": "geometry", "count": 12, "seconds": 0.0012909667566418648, "iterations": 50, "rss_kib": 31776}
+{"engine": "burrtools", "order": 2, "mode": "translate", "count": 5, "seconds": 0.0013835304416716099, "iterations": 50, "rss_kib": 31776}
+{"engine": "burrtools", "order": 2, "mode": "fast", "count": 5, "seconds": 2.4485769597813487, "iterations": 50, "rss_kib": 79616}
+{"engine": "burrtools", "order": 3, "mode": "geometry", "count": 240, "seconds": 0.008123569656163454, "iterations": 1876, "rss_kib": 79616}
+{"engine": "burrtools", "order": 3, "mode": "translate", "count": 60, "seconds": 0.031801878940314054, "iterations": 1876, "rss_kib": 79616}
+{"engine": "burrtools", "order": 4, "mode": "geometry", "count": 5376, "seconds": 49.29606745997444, "iterations": 4486585, "rss_kib": 99744}
+{"engine": "burrtools", "order": 4, "mode": "translate", "count": 960, "seconds": 51.604101629927754, "iterations": 4486585, "rss_kib": 107200}

@@ -1,0 +1,386 @@
+\section{The distance from an individual start}\label{sec:individual}
+Can we make the puzzle harder while keeping the key in place and
+filling exactly the same voxels? In one of the 51-bar stocks, reversing
+the cuts on a single spoke raises the minimum from 52 moves to 53.
+
+Take $n=5$, $m=2$, with $y$ leading and the inward key at $+x$.
+Look along $y$ at the first pair of cuts, one on either side of the
+center. In the upper row of Figure~\ref{fig:pair} the two crossings
+can leave in opposite directions once the outer layers are gone.
+Reverse the cuts on the positive spoke and the last two cells in the
+row exchange owners. Now the spoke stands in the way of its crossing.
+We will see why no other choice of moving groups saves the extra move.
+
+Only one of the fifteen entries in the table below depends on the
+arm orientations. It is the entry for this very pair of starts.
+
+\fig{.96}{pair}{The front faces show $q_x=1$, $q_z=2$ before motion.
+The numbers give $q_y$. Reversing the positive $y$ spoke (S) exchanges
+cells 2 and 3 with its crossing (C). The neighbors at 0 and 1 matter
+when $K_z$ slides one step to the left.}
+
+\term{Theorem 4 (individual distances).}
+Use the motion model of Section~\ref{sec:motion}. At order $n\ge3$ fix a
+stock $1\le m\le n-2$ and a layout with leading axis $\ell$. Set
+$r=n-2-m$ and $c=\ind{r>0}$. Let $f=1$ precisely when $\ell=y$, $r=1$
+and both first $y$ spokes retain the half nearer the center
+($h_y=1$ on $S_y(-1)$ and $h_y=0$ on $S_y(1)$). Otherwise let $f=0$.
+Set $b=0$ for an inward pin and $b=1$ for an outward pin.
+
+At any of the five release sites, provided the opening clears, the minimum
+number of moves to separate all bars is
+\[
+\boxed{d=2n^2+a+b}\qquad
+\begin{array}{c|ccccc}
+\text{Leading axis}&-x&-y&+x&+y&+z\\ \hline
+ x&1&1+c&2&3&2\\
+ y&1&2&2+c-f&2&2\\
+ z&1&1&2&2+c&2
+\end{array}
+\]
+Each entry gives $a$, the number of adjustments after any required
+opening turn. The columns give the position of the key.
+At order two take $a=1$ at $-x,-y$ and $a=2$
+at $+x,+y,+z$. For $n\ge2$, set $d=\infty$ at every other site and
+at every outward start below the threshold~\eqref{eq:cut}, by Theorem~2.
+
+Each of the two three-bar starts takes three moves. Two separations
+are necessary. The tips of each core bar bracket both other bars on
+its axis, so no separation can come first. Section~\ref{sec:meaning}
+gives paths attaining three moves.
+
+\term{Reading the two starts in Figure~\ref{fig:pair}.}
+Read across row $y$ to the column for $+x$. Here $r=c=1$ and $b=0$.
+In the upper row of the figure $f=1$, so we need $50+(2+1-1)=52$
+moves. In the lower row $f=0$, giving 53 moves.
+No other choices of cut orientation affect these distances.
+
+\newpage
+To reproduce the example, encode the choices of Corollary~1 as a
+binary word. Start at the least significant bit. Visit the axes in order
+$x,y,z$, then the spokes of positive cut depth in increasing signed
+coordinate on each axis. Record the retained bit $h_u$ for each spoke
+on axis $u$. With all other bits zero the two rows give words 4 and 12.
+For the corresponding 73-bar stock with $m=3$ the words are 8 and 24,
+and the distances are 74 and 75. The documented stocks at these two
+orders have $m=1$, so neither exhibits the exception.
+
+\subsection{Shorter paths in four cases}\label{sec:faster}
+\term{Proof of Theorem 4.}
+Every path uses $2n^2$ separations. We also know whether the key
+must turn first. It remains to give a path with $a$ further adjustments
+and to show why fewer cannot suffice.
+
+For an inward start, the first slide in Appendix~\ref{sec:short}
+carries the key along with other bars. For an outward start, turn the
+key first and then slide the rest of that group. The key ends up in
+the same place by Figure~\ref{fig:pins}, and so does every other bar.
+
+The slide counts in Section~\ref{sec:minimum} already agree with
+Theorem~4 except in the four cases below. In three of them we can
+borrow a sequence of moves from a different leading axis. We change
+only the moves. All the bars keep their actual starting positions and
+cuts. For example, \texttt{xY-} denotes a start with $x$ leading and
+the key at $-y$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Condition & Actual row & Use instead\\ \midrule
+$r=0$ & \texttt{xY-} & \texttt{zY-}\\
+$r=0$ & \texttt{yX+} & \texttt{xX+}\\
+$r=0$ & \texttt{zY+} & \texttt{yY+}\\
+$f=1$ & \texttt{yX+} & The two slides below\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{The exposed crossings.}
+Use the group letters of Appendix~\ref{sec:short}, with one change to
+the partition. In the positive and negative $y$ stacks let \texttt{E,G}
+start at radius two. Denote the first spokes by \texttt{M,N} and their
+respective sets of crossings by \texttt{P,Q}. The key is \texttt{B}.
+Lowercase axes indicate slides and uppercase axes indicate separations.
+\begin{verbatim}
++xABEFGH +YEF -YGH +YP -YQ -yNz +ZCDIJ +XCD +ZA -ZKL
++ZB +XN +XM +Xz +Zy -XD +ZJ -ZL +YF -YH
+\end{verbatim}
+The first slide frees the outer $y$ layers. The crossings of both first
+spokes can now leave as in Figure~\ref{fig:pair}. The second slide
+carries $S_y(-1)$ and $K_z$. Only separations remain. Within each isolated
+set \texttt{P,Q} the crossings run along $x$ at distinct $z$ levels, so
+separate them along $x$. Split isolated stacks as in Section~\ref{sec:verify}.
+
+\term{Checking all orders.}
+Apply the interval test of Section~\ref{sec:intervals}. For $r=0$ set
+$n=3+t$, $m=n-2$. Only the leading family has off-plane blocks.
+For $f=1$ set $n=4+t$, $m=n-3$. In both cases $t$ ranges over all
+nonnegative integers. In the second case the $y$ layers own the off-plane
+blocks with $|b_z|\le m$. The $z$ layers own the rest, which satisfy
+$|b_z|=n-2$ and $|b_x|=|b_y|=1$ by the shell bound.
+
+For the two first $y$ layers keep the middle of each spoke, its inner
+half for $1\le |b_z|\le m$ and its solid arm beyond. Give the crossing
+the complementary half and its full off-plane blocks. Enlarge the free
+ranges independently as before. The program \texttt{distance\_certificate.py}
+checks $14{,}825$ inward and $15{,}293$ outward box pairs for the four rows.
+Each separating difference has positive constant term and nonnegative
+slope. Section~\ref{sec:paths} covers the sweep of the key.
+
+\newpage
+\subsection{What a shorter path would require}\label{sec:individual-lower}
+The paths above keep many bars together. A shorter path might split
+those groups, so we now allow any legal subset to slide, as well as
+any legal turn of the key. Start with the inward pin or just after the
+forced outward turn. We have already counted that turn.
+
+Take coordinates relative to $K_x$. Sliding a set has the same relative
+effect as sliding its complement in the opposite direction. Between
+adjustments we need only the ray edges within the set of bars we retain.
+If the set is strongly connected on each axis, it stays together through
+any number of separations. Its relative coordinates cannot change before
+the first separation that divides it, and the ray edges prevent just
+such a separation.
+
+\term{The first relative motion of the core.}
+The ray argument in Section~\ref{sec:hardest} applies at every release
+site. Each spoke is bracketed radially by its core tips, brackets its core
+along its length and lies between its core and the first positive spoke
+on the third axis. At the key use the radial index shared by the pin and
+caps, also after the turn. The crossings attach by the same shoulders
+and plane lanes as before. Thus no separation is possible initially.
+
+The core alone remains strongly connected on every axis in the ray graphs
+until the first slide that moves its bars relative to one another.
+By the adjacent contacts in Section~\ref{sec:hardest} the only options
+are $K_y$ along $-x$ or $K_z$ along $-y$. Either needs an adjustment.
+For a positive site both negative rows are intact, so neither slide can
+be the first adjustment. This proves $a\ge1$ at negative sites and
+$a\ge2$ at positive sites. It settles order two and all entries attaining
+these bounds.
+
+\term{When the key is at $+y$.}
+For $x$ leading the three-adjustment lower bound is Theorem~3's
+hard case. We extend the argument to $z$ leading with $r>0$.
+Write $C_u(j,k)$ for the crossing of $S_u(j)$ at signed coordinate
+$k$ on the next axis in cyclic order.
+
+Retain the core, both negative rows and $S_x(1),S_y(1),S_z(1)$.
+In the first adjustment along $x$ or $z$, the axial cycle on that
+axis is intact. The other spokes attach by their shoulders or by the
+return paths of Section~\ref{sec:block}. Here the $x$ return is direct
+and the $z$ return may use crossings of $S_z(1)$. Neither uses the key.
+A turn changes none of the retained bars.
+
+For a slide along $y$, put $j=n-2$. Since $j>m$, the block $(j,0,1)$
+on the arm of $S_z(1)$ is solid and $t_x(j)=1$. Thus the two contacts
+in Figure~\ref{fig:contact} still hold,
+\[
+ S_z(1)\to C_x(j,1)\to S_x(j).
+\]
+The edge $K_z\to S_z(1)$ and the shoulders of $S_x(j)$ close this path
+through the core. The negative $y$ row is tied to the core as before.
+Only $S_y(1)$ can move relative to it, at most one step along $+y$.
+The ray comparisons of Section~\ref{sec:remaining} therefore keep both
+negative rows with the core through any intervening separations.
+The second adjustment still cannot move the core bars relative to one
+another. A third is necessary.
+
+\subsection{A lock that survives the core slide}\label{sec:residual}
+At the two remaining sites, $-y$ and $+x$, a shorter path would have to
+use its last adjustment to slide $K_z$ along $-y$. After that slide,
+can we finish with separations alone?
+
+\term{Lemma 2 (residual lock).}
+Write $X,Y,Z$ for the core bars and put $V=S_x(1)$. Suppose $Z$ slides
+one step along $-y$ relative to $X$ and $Y$. In each case below, assume
+the indicated bars start the slide in the same part as the core, in
+their original relative positions except that an uncut $V$ may have
+advanced one step along $+x$. Then separations alone cannot finish
+the disassembly.
+
+\newpage
+\begin{proof}
+The shoulders of $V$ flank $X$, so $V$ cannot follow $Z$.
+We use ray edges after the slide. The tips of $Y$ bracket $X,Z$ along $y$, using
+$(q_x,q_z)=(1,0)$ for $Z$. The tips of $Z$ bracket $X,Y$ along $z$
+at $(q_x,q_y)=(0,0)$. Along $x$ we have
+$X\leftrightarrow Y$ and $Y\to Z\to V\to X$.
+For $Y\to Z$ use $(0,-1,0)$ and $(1,-1,0)$. For $Z\to V$ use
+$(q_y,q_z)=(-1,1)$ through the negative arm of $V$. Its middle returns
+to the tip of $X$. Along $z$ we have $X\to V$. Which bars give us
+a path back to the core?
+
+\term{1. A stationary positive crossing.}
+For $1\le p\le n-2$ let $B=S_y(p)$ and $C=C_y(p,1)$ stay fixed.
+Assume $V$ is uncut at $b_y=p$. If $C$ holds the outer half of the
+cut, also keep $D=S_y(p+1)$ fixed.
+Along $z$, $V\to C$ at $(q_x,q_y)=(3,2p)$ since $C$ is solid at
+$b_x=1$. At $q_x=1$ the middle of $C$ lies between the middle and
+solid end of $B$ along $z$, using the $y$ index of the crossing half.
+The shoulders of $B$ bracket $Y$. Along $x$ the solid arms of $C$
+bracket the retained half of $B$, whose middle lies between $Y$ and $V$.
+Along $y$ the middle of $C$ is ahead of $Z$ and behind the retained half
+of $B$ or the arm of $D$. The tips of $Y$ bracket $B,D$ along $y$.
+When needed, $D$ attaches like $B$ along $x,z$.
+
+\term{2. A moving negative crossing.}
+Let $B=S_y(-1)$ retain the outer half. Both $B$ and $C=C_y(-1,1)$
+follow $Z$, and $V$ is uncut. At the joint, the spoke half moves from
+$q_y=-2$ to $-3$ and the crossing half from $-1$ to $-2$.
+Figure~\ref{fig:lanes} shows the joint after the slide.
+
+\fig{.86}{lanes}{Case 2 with $n=4$, $m=1$, $y$ leading, word 0 and $V$ advanced.
+The cherry spoke $B$ passes in front of the maple crossing $C$. Cutting away
+one layer reveals $C$ at right. The sections below trace $C,B,C$ across
+$q_z=2$ and $B,C,B$ up $q_x=1$. Only parts of four bars are shown.}
+
+Along $x$, read across the left section at $(q_y,q_z)=(-3,2)$.
+The arms of $C$ bracket $B$. In the right section at $(-2,1)$
+the middle of $B$ lies between $Y$ and $V$.
+
+Along $z$ the path back is $V\to C\to B\to Y$. Read up the right
+section ($q_y=-2$). At $q_x=3$ we have $V\to C$ even if $V$ advanced.
+At $q_x=1$ the middle of $C$ lies between the middle and solid end
+of $B$. For the last edge, return to the left section. At
+$(q_x,q_y)=(0,-3)$ the shoulders of $B$ bracket $Y$.
+
+Along $y$ we have $B\to C\to Z$ at $(q_x,q_z)=(1,2)$, and the tips
+of $Y$ bracket $B$.
+
+\newpage
+\term{3. A moving $z$ spoke.}
+Let the uncut $S_z(1)$ follow $Z$, with $S_y(1)$ fixed and $V$ uncut.
+Along $z$ we have $V\to S_z(1)\to Z$ using $q_y=0$. Its shoulders
+still flank $Z$ along $x$. Along $y$ its middle lies between $Z$ and
+the arm of $S_y(1)$, which attaches as in case 1. In each case the
+indicated set is strongly connected in all three ray graphs.
+\end{proof}
+
+\subsection{Applying the residual lock}\label{sec:applylock}
+\term{The key at $-y$.}
+We want a crossing on the positive $y$ ray at a level where $V$ is
+uncut. If $y$ leads, take $p=1$. If $x$ leads and $r>0$, take $p=m+1$.
+In either case $p\le n-2$, the crossing $C_y(p,1)$ exists and $V$
+is uncut at $p$.
+
+The negative $x$ row is intact, so a one-adjustment solution would
+have to slide $Z$ along $-y$. The contact chain from $X$ through
+$S_y(1)$ and the rest of the positive row keeps each positive $y$
+spoke fixed.
+
+If the crossing stays, case 1 of Lemma~2 applies. If it follows $Z$,
+its middle must occupy the low half, since otherwise it hits its own
+spoke. At $p>1$ it would hit the uncut $S_y(p-1)$. At $p=1$ it forces
+$S_z(1)$ to follow $Z$ at $q_y=1$. This is case 3, since $y$ leads
+and both $S_z(1)$ and $V$ are uncut. Thus one adjustment never suffices
+in these cases.
+
+\term{The key at $+x$ with $y$ leading and $r>0$.}
+We must exclude a two-adjustment solution when $f=0$.
+Retain the core, the negative $x$ row, $V$, $S_z(1)$ and $S_y(\pm1)$.
+For $r\ge2$ retain $S_y(2)$ as well. Keep one crossing as follows.
+\[
+\begin{array}{ll}
+ r\ge2 & C_y(1,1)\\
+ r=1,\ S_y(1)\text{ retains the outer half}& C_y(1,1)\\
+ r=1,\ S_y(1)\text{ retains the inner half and } f=0 & C_y(-1,1)
+\end{array}
+\]
+
+\term{First adjustment.}
+Of these bars only $V$ can move relative to the core, and only one
+step along $+x$. A turn moves only the key, outside this set. Along
+$y,z$ the full axial cycles and return paths of Section~\ref{sec:block}
+attach the retained spokes to the core. Along $x$ the negative row is
+tied to the core and $S_z(1)$ flanks $Z$. The contact $Z\to V$ at
+$(1,0,1)\to(2,0,1)$ prevents an inward step of $V$.
+
+To see why $S_y(j)$ stays fixed along $x$ for $1\le |j|\le r$, put
+$k=m+1$. Its solid block at $(0,j,k)$ touches $C_z(k,1)$ at $(1,j,k)$.
+Indeed $t_z(k)=r$ and $1+|j|+k\le n$. The middle halves of
+$C_z(k,1),\ldots,C_z(k,r)$ give a path to the solid end of $S_z(k)$,
+whose shoulders flank $Z$. The edge $Y\to S_y(j)$ closes the path.
+Our retained $y$ crossing attaches to its spoke by its shoulders along
+$x$ and to the axial cycles by the filled lanes of
+Section~\ref{sec:outward} along $y,z$. These contacts use the full
+assembly before any bar leaves.
+
+\term{Intervening separations.}
+If $V$ advanced, use its surviving index $q_x=3$ in the ray comparisons
+of Section~\ref{sec:hardest}. The crossing brackets its spoke along $x$
+and is bracketed by it along $z$. Along $y$ its middle lies between
+$S_z(1)$ and its own spoke, in either order, or between $S_z(1)$ and
+$S_y(2)$ when the positive crossing is farther out. The last case uses
+$r\ge2$ and either arm half of $S_y(2)$. Thus the retained set stays
+in one part under every sequence of separations.
+
+\newpage
+\term{Last adjustment.}
+The negative $x$ row still forbids a relative core slide along $x$.
+The second adjustment must therefore move $Z$ along $-y$. On the
+positive side the first $y$ spoke and the second, if retained, remain
+fixed by their contacts with the core and each other. If the chosen
+positive crossing stays, case 1 of Lemma~2 applies. If it moves, its low
+half pushes $S_z(1)$, giving case 3. A crossing in the high half cannot
+follow since the stationary spoke occupies the low half.
+
+When the chosen crossing is negative, $f=0$ implies that its spoke
+retains the outer half. The spoke must follow $Z$ by the axial contact.
+The crossing must also follow, since its inner half at $q_y=-1$ is
+directly in the path of $Z$ at $b_z=1$. Case 2 applies. In every case
+a further adjustment is necessary. This proves Theorem~4.\hfill$\square$
+
+\subsection{How many starts have each distance?}
+\term{Corollary 2.}
+For $n\ge3$ put $N=2n^2+1$ and $W=2^{4n-8-2m}$. The numbers of inward
+starts at distances $N,N+1,N+2$, in that order, are
+\[
+ W\cdot\begin{cases}
+ (5,9,1) & r=0,\\
+ (4,33/4,11/4) & r=1,\\
+ (4,8,3) & r\ge2.
+ \end{cases}
+\]
+If the turn clears, the outward starts give the same counts one move later.
+
+\begin{proof}
+By Corollary~1 there are $W$ words for each leading axis. Count the
+entries of each value in Theorem~4. When $r=1$ exactly a quarter of the
+$y$ words have $f=1$, since the two cuts vary independently. At $+x$
+this moves $W/4$ starts from the third count to the second.
+\end{proof}
+
+For the documented stock at $n\ge5$ and $e=0.09$, adding both openings
+gives $(4,12,11,3)\,2^{4n-10}$. Reading the placement rows of
+Section~\ref{sec:results} gives the following counts.
+\begin{center}
+\begin{tabular}{r@{\qquad}rrrrr}
+\toprule
+$N$ & $d=N$ & $N+1$ & $N+2$ & $N+3$ & Blocked\\ \midrule
+51 & 4,096 & 12,288 & 11,264 & 3,072 & 79,872\\
+73 & 65,536 & 196,608 & 180,224 & 49,152 & 1,671,168\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\term{Finite checks.}
+We used the formula to select which lower bounds to test.
+The program \texttt{distance\_audit.py} rebuilds the contacts from the
+bars and tests every compatible projected final slide where a residual
+lock is needed. It covers all $69{,}565$ layouts from orders two through
+six and replays 622 individual paths. The table above counts the
+distances obtained by applying Theorem~4 to the recorded assemblies.
+The following two checks examine the obstructions directly.
+
+For the 2,530 starts through order four, \texttt{short\_search.py} instead
+uses the full assembly for the first slide. Before a final core slide it
+may discard all bars outside the part that cannot separate from the core.
+The resulting lower bounds agree with Theorem~4.
+
+For $r=1$ with $y$ leading and the key at $+x$, \texttt{notches.py}
+chooses the same bars for all four notch pairs. It projects the initial
+contact constraints onto these bars, allows separations and tests all
+remaining core slides. Of 2,688 starts at orders four through six, only
+the 672 with $f=1$ escape this obstruction. Section~\ref{sec:faster}
+supplies the paths. See \texttt{anc/README.txt} for the checks.

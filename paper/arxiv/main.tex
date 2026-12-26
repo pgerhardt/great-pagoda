@@ -1,0 +1,1439 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\usepackage[width=6.65in,height=9.25in,headheight=15pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{hyperref}
+\definecolor{pine}{HTML}{193F3B}
+\definecolor{sea}{HTML}{10645F}
+\definecolor{stone}{HTML}{475C5C}
+\newcommand{\paperversion}{1.0.0}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Counting assemblies and release sites in the Great Pagoda burr},
+ pdfauthor={Paul Michael Gerhardt},pdfsubject={Enumerative combinatorics and computational geometry, version \paperversion}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2ex plus -.4ex}{.7ex}{\Large\sffamily\bfseries\color{pine}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.2ex plus -.3ex}{.3ex}{\large\sffamily\bfseries\color{pine}}}
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{stone}Great Pagoda\hfill Paul Michael Gerhardt}%
+\def\@oddfoot{\hfil\sffamily\color{stone}\thepage\hfil}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\fig}[3]{\par\smallskip\begingroup\centering
+ \includegraphics[width=#1\linewidth]{fig/#2}\par\endgroup
+ \refstepcounter{figure}\label{fig:#2}{\small\textbf{Figure \thefigure.} #3\par}\smallskip}
+\newcommand{\term}[1]{\textbf{\color{pine}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vv}[1]{\lVert #1\rVert_1}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\title{Counting assemblies and release sites in the Great Pagoda burr}
+\author{Paul Michael Gerhardt}
+\newcommand{\paperdate}{December 25th 2026}
+\date{\paperdate}
+\renewenvironment{abstract}{\par\small\term{Abstract.}\enspace\ignorespaces}{\par}
+\input{runs}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{pine}\fontsize{21}{24}\selectfont
+Counting assemblies and release sites\\[2pt] in the Great Pagoda burr\par}
+\vspace{5pt}
+{\large Paul Michael Gerhardt}\quad\href{https://pmg.dev}{\sffamily pmg.dev}%
+\quad{\sffamily\color{stone}\paperdate\quad Version \paperversion}
+\end{center}
+\begin{abstract}
+Which stocks of $2n^2+1$ notched bars fill the shell of a Great Pagoda
+of order $n$? Fix the core, key and occupied volume. Varying the other
+bars' lengths and cut depths gives exactly $n-2$ admissible stocks for
+$n\ge3$. With a short bar in place of the key, one axis and independent
+cut orientations determine the layout. Restoring the key gives
+$3(2n-1)16^{n-2}$ assemblies up to proper rotations for the documented stock.
+
+Groups slide on the lattice. Only the key may turn. For $n\ge2$ each
+layout has five release sites. With the pin inward, slides suffice.
+With it outward, the key must turn $90^\circ$ first. For insets
+$0\le e\le0.09$ voxel per lateral cap face, the turn clears exactly
+when $e\ge1-\sqrt{14}/4$. We give shortest paths for all assemblies
+that come apart. For $n\ge3$ each uses $2n^2$ separations, one to three
+slides and any required turn. The maximum per stock is $2n^2+4$ moves
+if the turn clears and $2n^2+3$ otherwise. In one case the cuts on
+two bars can save a move.
+\end{abstract}
+
+\fig{.93}{progression}{The first five orders of the Great Pagoda. Below each
+puzzle are the same bars at one-third scale, grouped by direction.
+The spacing does not indicate a sequence of moves.}
+
+\section{Introduction}
+In the smallest Great Pagoda, or Japanese Crystal (Figure~\ref{fig:progression}),
+two bars leave room for the pin joining the ends of the third, the
+\emph{key}. Larger puzzles can look alike even when only one comes apart.
+
+Take the documented 51-bar puzzle. With an ordinary short bar in place
+of the key we have $3{,}072$ possible \emph{layouts}. In each layout
+the key fits at 18 sites, with two pin positions at each. That gives
+$3{,}072\cdot18\cdot2=110{,}592$ assemblies up to rotation.
+
+Of the 18 places the key fits, only five let us take the puzzle apart
+again. At each of the five, one position of the pin lets us slide the
+bars apart. With the pin in the other position, we have to turn the key
+first. Given enough room for that turn, $3{,}072\cdot5\cdot2=30{,}720$
+assemblies come apart.
+
+Reversing a cut can change which bar occupies a voxel. In one case
+it even changes the shortest disassembly (Section~\ref{sec:individual}).
+
+{\small\term{Keywords.} Burr puzzles, lattice packing, exact cover, disassembly, blocking graphs.}
+
+\newpage
+\section{Prior work and the puzzle family}\label{sec:stock}
+Stegmann's survey traces the 19-bar puzzle to Wyatt's 1928 book on wooden
+puzzles and lists descriptions of the 51-bar version from 1978 and 1986
+\cite{rob}. Ishino gives drawings of the bars, counts for the smaller puzzles
+and an example in which the nine-bar puzzle opens with a turn \cite{ishino,nine}.
+Although the displayed table ends before the count for 51 bars, an HTML
+comment in a March 2013 copy of the page records $110{,}592$ \cite{archive}.
+We knew this value before running our searches. The comment gives neither
+the method of calculation nor the name of the person who supplied the count.
+
+We searched puzzle catalogues and indexed literature under both English
+names and Japanese terms for interlocking puzzles. We found no derivation
+of the general formulas, although our search covered only part of the
+printed literature and puzzle exchange records.
+
+INFINITY gives the positions and cut depths of one arrangement, including
+both families of crossings \cite{stock,order6,general}. We derive the
+constraints that force this pattern for the documented stock and classify
+the other stocks that can fill the shell. Cutler's work on six-piece burrs
+distinguishes a geometric fit from a feasible assembly and notes how play
+between pieces can affect a turn \cite{cutler}.
+
+We use exact cover \cite{knuth} to check the counts and directional blocking
+graphs \cite{desia} to rule out disassembly. Chen and colleagues \cite{chen}
+search over group motions to design puzzles that take many moves to unlock.
+Here we exploit the fact that the same group motion can work in many
+assemblies. Reversing a disassembly path gives an assembly sequence.
+
+\subsection{Target and bars}
+We group unit cubes, or \emph{voxels}, into blocks of side two. The lower corner
+of a voxel has coordinates $q=2b+h$, where $b\in\Z^3$ indexes the block and
+$h\in\{0,1\}^3$ specifies the voxel within it. The target consists of the blocks
+with $\vv b=|b_x|+|b_y|+|b_z|\le n$. The bars must lie inside the target
+without overlap and fill every voxel of the \emph{shell} $\vv b=n$. We leave
+the positions of any interior holes unspecified.
+
+\fig{.96}{stock}{On this length-14 $P_2$ bar, the cut on each arm spans two
+blocks and runs perpendicular to the middle cut. The ticks mark the block
+boundaries. At right, the unit square used to count placements encloses
+the round pin used to test motion.}
+
+For $n\ge2$ every bar starts with a $2\times2$ cross section and keeps a
+solid block at each end. The three core bars have length $4n+2$. Each
+retains the same longitudinal half along both arms between its middle
+and its ends. In the middle, one bar retains that half less a corner voxel.
+The other two bars are identical. Each retains a two-voxel edge of its half
+parallel to its length. A length-six key $A$ has a pin along one corner of
+its middle block, represented for counting by a $1\times1\times2$ column.
+
+An ordinary bar $P_t$ of length $4k+2$ has $1\le k<n$ and $0\le t<k$.
+It retains a longitudinal half in its middle and a longitudinal half in
+each of the next $t$ blocks on either side. The arm cuts are perpendicular
+to the middle cut and retain the same side on both arms. All other blocks
+are solid.
+
+The \emph{stock} is the multiset of bars.
+In the \emph{documented stock},
+for each $1\le k<n$ there are $4d+2$ bars of length $4k+2$, where $d=n-k$.
+These include the key when $k=1$. For $k\ge2$, two bars are $P_1$.
+If also $d\ge2$, two more are $P_{k-1}$, giving four $P_1$ bars when $k=2$.
+All other ordinary bars are $P_0$.
+
+\newpage
+\section{The shell and the three core bars}\label{sec:core}
+Fix $n\ge2$. We place each bar by an integer translation and a proper
+rotation of the cube. An \emph{assembly} fills the shell without overlap
+inside the target. We identify assemblies up to proper rotations of
+the whole puzzle and permutations of identical bars. Reflections are
+excluded.
+
+Keep the three core bars, the key and $2n^2-3$ ordinary bars. Choose the
+ordinary lengths and depths from Section~\ref{sec:stock} so that the total
+volume falls three voxels short of the target. A stock is \emph{admissible}
+if it has an assembly. We show that replacing the key by a length-six
+$P_0$ gives a unique \emph{layout}.
+
+\term{Lemma 1 (complete chords).}
+In every assembly each bar spans a complete line of blocks in the target.
+Its middle block lies in the coordinate plane perpendicular to its length.
+
+\begin{proof}
+How much of the shell can one bar cover? Consider the four parallel
+rows of voxels, or \emph{lanes}, along the bar.
+The target intersects each lane in an interval. Only its first two and last two
+cells can lie on the shell. A bar can therefore cover at most
+16 shell cells. A planar slice of radius $r>0$ has $4r$ boundary blocks,
+and each tip contributes one block. Summing over the slices gives $4n^2+2$
+shell blocks, or $16(2n^2+1)$ cells.
+
+Since there are $2n^2+1$ bars, each must attain the bound in all four lanes.
+Its solid ends must therefore coincide with the ends of each interval.
+If the bar straddled a transverse block boundary, two adjacent lanes would
+differ by one in the absolute value of a block coordinate, giving unequal
+interval lengths. Thus the bar aligns with the blocks and spans a chord
+centered on the corresponding coordinate plane. No two bars can occupy the
+same chord because their solid ends would coincide.
+\end{proof}
+
+\fig{1}{core}{The three core bars at order two and their shared central block,
+enlarged. Maple runs along $x$, walnut along $y$ and cherry along $z$.
+The sections at right show $x$ increasing to the right and $y$ upward.
+The dot marks the vacant corner $111$.}
+
+Only the three coordinate axes admit chords of length $4n+2$. We fix the
+asymmetric core bar $K_x$ along $x$, with both arms occupying $h_z=0$ between
+the middle and the solid ends. Its middle occupies the same half except for
+the cell $100$, where we write the local bits in $x,y,z$ order. The retained
+face and missing corner determine the orientation of $K_x$ uniquely among
+the 24 proper rotations. The missing corner also specifies which handed
+stock we study. With the axis and retained face fixed, the only other
+proper rotation is a half-turn about $z$, which exchanges diagonally
+opposite corners. Reflecting the whole puzzle gives the other handed
+stock with the same counts. We do not mix the two stocks.
+
+The central edge of $K_z$ must pass through $100$, the last free cell
+with $h_z=0$. This leaves just one edge for $K_y$. Thus $K_x$ occupies
+$\{000,010,110\}$, $K_y$ occupies $\{001,011\}$ and $K_z$ occupies $\{100,101\}$.
+
+The cell $111$ is vacant. Where are the other two holes? Outside the
+center all contributions to a block are four or eight voxels except
+for the two-cell pin. Its block must therefore contain one half-block
+and both holes. The half-block's normal is transverse to the pin, since
+a half with normal along the pin would meet it. The complementary half
+gives the unique $P_0$ middle. All other blocks outside the center are full.
+
+\newpage
+\section{Spokes and crossings}\label{sec:lines}
+Work in the restored layout. At each interior block of a coordinate axis
+away from the center, the core bar leaves half the block for a second bar.
+By Lemma~1 the second bar has its middle there. We call it a \emph{spoke}.
+Its direction is perpendicular
+both to the core axis and to the normal of the retained half, so all spokes
+centered on one axis run in the same direction.
+
+Write $x\to y$ when the spokes centered on $x$ run along $y$. Consider a
+shell block with exactly two nonzero coordinates. A bar along the third
+axis would have length two, so one of the two corresponding arrows must
+occur. Both cannot occur together because their solid ends would overlap.
+Each axis has one outgoing arrow, and the cut of $K_x$ forces $x\to y$.
+The resulting cycle $x\to y\to z\to x$ fixes the arm halves of $K_x,K_y,K_z$
+at $h_z=0,h_x=0,h_y=0$, respectively. These orientations agree with the
+central edges in Figure~\ref{fig:core}.
+
+For a cyclic permutation $(u,v,w)$ of $(x,y,z)$, write $S_u(a)$ for the spoke
+centered at signed coordinate $a$ on axis $u$. It runs along $v$ and retains
+$h_w=1$ in its middle. Its cut depth $t_u(a)$ satisfies
+$0\le t_u(a)\le n-|a|-1$ because the end blocks are solid.
+
+For example, only $S_x(a)$ runs in the $xy$ plane through $(a,b,0)$ when
+$ab\ne0$. At $|b|>t_x(a)$ it fills the block. At $|b|\le t_x(a)$ its arm
+retains half the block with normal $x$, leaving the complementary half for
+the middle of a bar parallel to $z$. We call this bar a \emph{crossing}.
+The same description applies cyclically in the other two planes.
+
+\fig{.98}{flip}{A depth-one spoke and its two crossings at order three,
+with $(u,v,w)=(z,x,y)$. Follow the maple spoke across the top row.
+It occupies the front half of both joints at left and the back half at
+right. In the middle row the walnut crossings fill the other halves.
+The sections at $h_w=1$ show the same filled rectangle in both layouts.
+The front edge ($h_u=1$) is at the bottom.}
+
+\newpage
+\subsection{Blocks outside the coordinate planes}
+Only crossings can reach a block $(a,b,c)$ with $abc\ne0$. Such a block
+is full. Could two crossings each occupy half? A crossing parallel to $z$
+has its middle cut normal to $x$, so an arm cut has normal $y$. For
+crossings along $x$ and $y$ the corresponding normals are $z$ and $x$.
+Two halves with different normals overlap in two voxels. Thus a single
+crossing fills the block. Since every block along a crossing except its
+middle lies outside the coordinate planes, all crossings are $P_0$ bars.
+
+A crossing through $(a,b,0)$ reaches $(a,b,c)$ precisely when the spoke
+$S_x(a)$ has a cut at $b$ and the block lies in the target. Counting the three
+possible directions gives, for nonzero $a,b,c$ with $|a|+|b|+|c|\le n$,
+\begin{equation}\label{eq:one}
+ \ind{|b|\le t_x(a)}+\ind{|c|\le t_y(b)}+\ind{|a|\le t_z(c)}=1 .
+\end{equation}
+Each bracket equals one if its condition holds and zero otherwise.
+We can now read off which spoke supplies the crossing through a given
+block by finding the one nonzero term.
+
+For $n\ge3$ consider the eight blocks with $|a|=|b|=|c|=1$. Changing the
+sign of $a$ can affect only the first term of~\eqref{eq:one}. Since the
+sum stays one, that term cannot change either. Repeating the argument for $b$
+and $c$ shows that the same term equals one at all eight blocks. Its spoke axis
+is the \emph{leading axis}. We name it
+$x$ by a cyclic change of variables for the depth calculation only. We
+return to the frame of $K_x$ before discussing motion.
+
+\section{Which inventories admit a filling?}\label{sec:stocks}
+How much of the inventory can we recover from a single spoke?
+With $x$ leading, let $m=t_x(1)$. In the 51-bar puzzle ($n=5$) the
+spoke can have depth one, two or three. Each choice gives a different
+stock. The documented puzzle uses the first.
+
+Each row shows the first spoke $S_x(1)$ at the same scale. As $m$ increases,
+the cut on each arm extends one block farther from the middle.
+The tuples give the depths at distances $1,2,3,4$ on either ray of
+each axis. All $z$ depths are zero.
+\begin{center}
+\newcommand{\firstspoke}[1]{\raisebox{-.5\height}{\includegraphics[width=.50\linewidth]{fig/depth#1}}}
+\begin{tabular}{c@{\quad}c@{\qquad}cc}
+$m$ & $S_x(1)$ & $t_x$ & $t_y$ \\ \midrule
+1 & \firstspoke{1} & $(1,1,1,0)$ & $(0,2,1,0)$ \\[3pt]
+2 & \firstspoke{2} & $(2,2,1,0)$ & $(0,0,1,0)$ \\[3pt]
+3 & \firstspoke{3} & $(3,2,1,0)$ & $(0,0,0,0)$
+\end{tabular}
+\end{center}
+At every order $n\ge3$, $m$ determines all the depths. To recover them
+we use~\eqref{eq:one} on the line $(1,1,c)$ and then on the planes
+$(1,b,c)$ and $(a,b,1)$.
+
+\newpage
+\term{Theorem 1 (classification).}
+Under the assumptions in Section~\ref{sec:core}, exactly $n-2$ stocks are
+admissible at order $n\ge3$, one for each $1\le m\le n-2$.
+For each distance $1\le d\le n-1$, put $k=n-d$ and take the following
+bars of length $4k+2$, adding multiplicities when types agree.
+\[
+ 2\,P_{\min(m,k-1)},\qquad 2\,P_{(k-1)\ind{d>m}},\qquad (4d-2)\,P_0 .
+\]
+Replace one shortest $P_0$ by the key and add the three core bars.
+
+\begin{proof}
+Since $x$ leads and the end blocks are solid, $1\le m\le n-2$.
+At $(1,1,c)$ the first term of~\eqref{eq:one} is one. Thus $t_z(c)=0$
+for $1\le |c|\le n-2$, and the solid ends give the same value at $n-1$.
+At $(1,b,c)$ the second term must now equal $\ind{|b|>m}$ for every
+$1\le |c|\le n-1-|b|$. Hence $t_y(b)$ is zero or its largest possible
+value, according to $|b|$. Finally, at $(a,b,1)$ the first term must equal
+$\ind{|b|\le m}$ for every $1\le |b|\le n-1-|a|$. Including the outermost
+spokes, whose depths are zero, we obtain
+\begin{equation}\label{eq:depth}
+ t_x(a)=\min(m,n-1-|a|),\quad
+ t_y(b)=(n-1-|b|)\ind{|b|>m},\quad t_z(c)=0 .
+\end{equation}
+Conversely, for every allowed triple with $abc\ne0$ the first term in
+\eqref{eq:one} is one exactly when $|b|\le m$, and the second exactly when
+$|b|>m$. The third vanishes.
+
+At distance $d$, the six spokes supply the first two pairs in the theorem
+and two $P_0$ bars. Crossings at $(a,b,0)$ have $|a|+|b|=d$ and
+$1\le |b|\le m$. Those at $(0,b,c)$ have $|b|+|c|=d$ and $|b|>m$.
+Both coordinates in each pair are nonzero. The counts, including signs, are
+\[
+ 4\min(m,d-1)+4\max(0,d-1-m)=4(d-1).
+\]
+All crossings are $P_0$, which gives the stated multiplicities. At $d=1$
+the only positive depth is $m$, so different values give distinct stocks.
+
+To construct a layout, place the core and the spokes with these depths.
+Choose one arm orientation per spoke and give each crossing the
+complementary middle half at its cut. The coordinate planes are then full
+outside the center.
+Equation~\eqref{eq:one} fills each remaining block exactly once. The layout
+uses $3+\sum_{d=1}^{n-1}(4d+2)=2n^2+1$ bars. Inserting the key leaves
+exactly three vacancies, as required.
+\end{proof}
+
+\term{The documented stock.}
+The depth-one pair at $d=1$ selects $m=1$. In the coordinates of
+\cite{general}, the $Y$ bars on $x$ have depth one up to $|x|=n-2$,
+and the $Z$ bars on $y$ have full cut depth from $|y|=2$ onward.
+The crossings are the $Z$ bars at $y=\pm1$ off the axes and the
+$X$ bars at $|y|\ge2$ off the axes, described in parts 4 onward of
+\cite{general}. The argument proves necessity for every filling of this
+stock, up to the choice of leading axis.
+
+\newpage
+\section{Counting the layouts and assemblies}\label{sec:count}
+\term{Corollary 1 (geometric count).}
+For the stock indexed by $m$ at order $n\ge3$, write $L_{n,m}$ for the
+number of layouts and $G_{n,m}$ for the number of assemblies, both up to
+proper rotations. Then
+\begin{equation}\label{eq:counts}
+ L_{n,m}=3\cdot2^{4n-8-2m},\qquad G_{n,m}=(8n-4)L_{n,m}.
+\end{equation}
+For the documented stock write $L_n=L_{n,1}$ and $G_n=G_{n,1}$. Then
+\[
+ L_n=3\cdot2^{4n-10},\qquad G_n=3(2n-1)16^{n-2}.
+\]
+At order two there is one stock, $L_2=1$ and $G_2=12$. In a fixed
+frame all assembly counts increase by a factor of 24.
+
+\begin{proof}
+Keep the frame of the asymmetric core bar fixed. Each of the three choices
+of leading axis gives a different set of spoke depths. For each spoke
+with positive depth there are two orientations with the same middle half.
+A half-turn about the normal of that half switches the retained sides on
+both arms. Each crossing on those arms changes to the complementary middle
+half without moving its ends (Figure~\ref{fig:flip}). Each crossing belongs
+to a single spoke, so these choices are independent. A depth-zero spoke
+has only one occupied shape.
+
+There are $2(n-2)$ spokes of positive depth on the leading axis and
+$2(n-2-m)$ on the next. We can read all these choices back from a layout.
+The eight blocks of Section~\ref{sec:lines} tell us which axis leads.
+The retained side at the first cut on each such spoke gives us all
+$4n-8-2m$ binary choices. This proves the formula for $L_{n,m}$.
+
+At order two there are six spokes of depth zero and no crossings, so
+there is one layout. In all cases there are $4n-2$ shortest bars, by
+direct count for $n=2$ and by Theorem~1 with $d=n-1$ for $n\ge3$. The middle
+half of each admits two pin columns. Inserting
+the key therefore gives $2(4n-2)$ assemblies per layout. The restoration
+in Section~\ref{sec:core} recovers the layout uniquely, and the position
+of the key identifies the site and column. Finally, the asymmetric core
+bar has 24 orientations, giving the fixed-frame factor.
+\end{proof}
+
+\fig{.94}{spokes}{The documented stock at order six with $x$ leading.
+Each nonzero entry contributes one binary choice. The eight choices on $x$
+and six on $y$ give $2^{14}$ layouts for this leading axis.}
+
+For fixed $n$, increasing $m$ by one removes two independent binary
+choices and divides the layout count by four. Summing this geometric
+series gives $2^{4n-8}-2^{2n-4}$ layouts across all admissible stocks.
+For instance, the three stocks of 51 bars have $3{,}072$, $768$
+and $192$ layouts. Only the first uses the documented pieces.
+
+For fixed $m$, increasing $n$ by one adds two choices on each of two axes.
+Thus $L_{n+1,m}/L_{n,m}=16$, while the extra sites for the key give
+$G_{n+1,m}/G_{n,m}=16(2n+1)/(2n-1)$. We now restore the original axes of
+Section~\ref{sec:core}. In particular, the negative $z$ ray in the motion
+theorem is fixed by the core, regardless of which axis leads.
+
+\newpage
+\section{How the key releases the puzzle}\label{sec:motion}
+\subsection{Where can the key help?}
+Imagine following a row of bars from the center to a solid end of a
+core bar. A bar that tries to slide pushes its neighbor. If the last bar
+pushes the first, the whole row must move together. At five outer spokes
+the thin pin can break one of these chains. On the negative $z$ ray a
+direct contact between two core bars bypasses the entire row. A key
+there leaves this contact intact.
+
+\fig{.93}{release}{The six outer spokes at order two, spread apart along
+their rays. The labels give the sites in the frame of Figure~\ref{fig:core}.
+For example, the spoke at $+z$ runs along $x$. The table applies for
+$n\ge2$. A turn requires sufficient clearance. Section~\ref{sec:block}
+explains why the key cannot release the puzzle at $-z$.}
+
+Think of a spoke and its crossings as a single layer. Reversing the cuts
+redistributes wood between the bars, but the outline of the layer stays
+the same. If we move the bars together, we can use the same path for
+either choice of cuts. All three 51-bar stocks share the same five
+release sites.
+
+\subsection{Why a loose bar can still hold the puzzle together}
+A key inside a row can leave a little room to slide. In the most delicate
+case we can ignore the surrounding bars and see just one empty cell between
+two walls. Each ordinary crossing takes two cells. The pin takes one.
+
+\fig{.86}{gap}{Three positions of the gap in one lane. The same spoke forms
+both walls. The underlines mark the cells that $C_1$ and $C_2$ always
+cover. The pin stays in cell 5 or 6.}
+
+The gap can change places with either crossing, but each crossing still
+occupies one of its original cells. The pin stays in the last pair of cells
+even when the key turns. These contacts prevent a sideways escape. In the
+19-bar puzzle only the pin and the gap lie between the walls.
+
+\newpage
+\subsection{Motion model}
+The geometric count uses a square column to represent the pin. To study
+motion we use the cylinder of radius $1/2$ inscribed in that column. The
+square blocks at the ends of the key, which we call
+\emph{caps}, can catch on a neighboring bar as the key turns. We measure
+the clearance by the amount $e$ removed from each of the four lateral faces
+of both caps, in voxel units. We consider $0\le e\le0.09$ and leave all
+other dimensions unchanged.
+
+We allow contact between surfaces as long as the interiors of the pieces
+remain disjoint throughout each of the following moves.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Any nonempty proper subset of the bars in the current assembly may
+slide together by one voxel along a coordinate axis, in either direction.
+\item If the subset can travel arbitrarily far in that direction without
+obstruction, the two parts may separate. We then work on each part
+independently, preserving its orientation.
+\item The key alone may turn through $90^\circ$ in either sense about the
+axis of its pin. It may make further turns under the same rule.
+\end{enumerate}
+
+At each outer spoke, the two possible positions of the pin differ by one
+voxel along the radial axis. We call the position nearer the center
+\emph{inward} and the other \emph{outward}.
+
+\term{Theorem 2 (release sites).}
+Let $n\ge2$ and $R=n-1$. In every layout of every admissible stock,
+the only sites at which the key can release the puzzle are
+$S_x(\pm R)$, $S_y(\pm R)$ and $S_z(R)$. At each of these five sites,
+the inward position permits disassembly by slides alone. From the outward
+position disassembly must begin with a quarter-turn and is possible
+if and only if
+\begin{equation}\label{eq:cut}
+ e\ge e_* = 1-\sqrt{14}/4 \simeq 0.064586 .
+\end{equation}
+Thus for a stock with $L$ layouts, $5L$ assemblies come apart by sliding
+and, for $e\ge e_*$, a further $5L$ require a turn. Here $L=L_{n,m}$ for
+$n\ge3$ and $L=1$ for $n=2$.
+
+\fig{.96}{pins}{The key viewed along the pin, with the exterior to the right.
+The gray strip represents the neighboring bar at the level of a cap.
+Sliding the key in the left drawing or turning it in the middle drawing
+brings it to the position shown at right.}
+
+\term{Proof of Theorem 2.}
+The two openings in Figure~\ref{fig:pins} lead to the same position.
+Sliding the inward key one voxel outward moves the pin to the outward
+column. Turning the outward key as shown keeps the pin there and moves
+each cap center one voxel outward. A square has the same outline after
+a quarter-turn, so the key occupies the same region after either move.
+From here on, one sequence of slides and separations serves both starts.
+
+Section~\ref{sec:paths} determines the clearance for the turn.
+Section~\ref{sec:verify} constructs a path for each pair of starts, beginning
+with the inward key. Sections~\ref{sec:block} and~\ref{sec:bridge} rule out
+all other sites and show why the outward key must turn first.
+
+\newpage
+\section{Clearance during the opening turn}\label{sec:paths}
+Will a corner of the cap catch as the key turns? In a cross section
+through either cap, put the origin on the outward pin and point the
+horizontal axis away from the puzzle. Choose the transverse sign so that
+the cap center starts at $(-1/2,-1/2)$. In the cap slab all other
+material lies at horizontal coordinate at most $-3/2$.
+
+To see where this boundary comes from, recall that a spoke at $u=\pm R$
+runs along $v$. In a cap slab $|v|=1$ in block coordinates, so the target
+requires $|u|\le R$, with equality only at $w=0$. On the side of the key
+this last block contains the cap. The next block inward, at $|u|=R-1$,
+is full even when $R=1$. Its face lies $3/2$ units inward from the pin and
+extends across the pin's transverse coordinate.
+
+During a counterclockwise turn the corner that starts at
+\mbox{$(-3/2+e,1/2-e)$} extends farthest inward. At an angle
+$0\le t\le\pi/2$ its horizontal coordinate is $-f_e(t)$, where
+\begin{equation}\label{eq:support}
+ f_e(t)=(3/2-e)\cos t+(1/2-e)\sin t,\qquad
+ \max_t f_e(t)=\sqrt{(3/2-e)^2+(1/2-e)^2}.
+\end{equation}
+At the maximum the corner lies on the inward ray through the pin. If its
+reach exceeds $3/2$, it penetrates the full block behind the cap. Otherwise
+the entire cap stays on the clear side of the boundary throughout the turn.
+The cylinder itself occupies the same space at every angle. Solving
+$\max f_e\le3/2$ gives~\eqref{eq:cut}.
+
+\fig{.92}{sweep}{Distance from the pin to the innermost point of the cap,
+measured along the radial axis. A full cap starts against the wall and
+would cross it during the turn. With an inset of 0.09 voxel (dashed curve),
+the maximum reach is about 1.468 voxels.}
+
+For a clockwise turn, the corner initially at $(-3/2+e,-3/2+e)$ reaches
+the inward ray at $45^\circ$. Its distance from the pin is then
+$\sqrt{2}(3/2-e)>3/2$ throughout the stated range of $e$. Thus this direction
+cannot provide an alternative when the counterclockwise turn is blocked.
+Section~\ref{sec:outward} rules out an initial slide for the outward pin.
+
+\subsection{Layers and stacks}
+A spoke and its crossings form a \emph{layer}. At each cut, reversing the
+spoke exchanges two complementary halves within the layer
+(Figure~\ref{fig:flip}). This leaves its occupied region unchanged.
+
+For cyclic $(u,v,w)$ write $T_u^\pm=S_u(\pm R)$ for the two outer spokes
+and $D_u^\pm$ for the two \emph{stacks} of layers at distances $1$ through
+$n-2$ on the corresponding rays. Each stack moves as a unit until it
+separates. At order two omit all stacks and their moves.
+
+Consider the layer at $b_u=a$. On its axis it has $h_w=1$. In the plane
+$b_w=0$ it fills every target block with $b_v\ne0$. Where $b_v b_w\ne0$,
+the following two cases give all the blocks it fills, by~\eqref{eq:depth}.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item $u$ leads and $|b_v|\le m$,
+\item $u$ follows the leading axis and $|a|>m$.
+\end{itemize}
+The key replaces one outer spoke. In its middle the pin occupies just
+one column of the indicated half.
+
+\newpage
+\section{A disassembly for every admissible stock}\label{sec:verify}
+The key lets us remove a pair of outer spokes on the next axis.
+The key itself stays in the puzzle until the last of the three pairs
+comes out. We then remove the stacks in an order set by the leading
+axis and finish with the same three core moves in every case.
+
+For translations we enclose the pin and caps in their full voxel envelopes.
+It suffices to avoid overlap at integer distances. Two unit cubes in the
+same lane overlap in their interiors on an interval $(j-1,j+1)$ with
+integer center $j$. Thus an overlap during a unit slide from a clear
+position persists at the endpoint. On a separation ray we check every
+positive integer distance by describing the whole lane.
+
+\term{Making room on a ray.}
+Start with the inward key at $T_u^\sigma$, where $\sigma$ is its sign.
+Slide it one voxel outward. Its pin stays in its own middle half and
+its caps move out from the shell. For an outward start substitute the
+turn of Section~\ref{sec:paths}. Now slide $D_u^\sigma$ one voxel outward.
+
+To see why the stack can follow, fix the two transverse coordinates.
+Along the ray the layer rule of Section~\ref{sec:paths} persists as $|a|$ increases, for as
+long as we stay inside the target. In particular, $|a|>m$ stays true
+once attained. Thus the next voxel is in the moving stack, outside the
+target or in the space just vacated. On the axis the stack stops short
+of the solid end of $K_u$, and the pin now occupies the farther column.
+The same shift works whenever $T_u^\sigma$ has already been removed.
+
+\subsection{Removing the outer pair on the next axis}
+\term{Positive ray.} For $\sigma=+$ slide both $T_v^\pm$ one voxel along
+$+u$. Their middles move from $q_u=1$ to $2$, into the space just freed
+at $b_u=1$. Their ends have $|b_v|=R$, $|b_w|=1$, so any part leaving
+$b_u=0$ moves outside the target. Now separate each spoke outward along
+its own signed $v$ ray. Even its middle now lies on the shell. No shifted
+$u$ layer reaches beyond $|b_v|=R$.
+
+\fig{.82}{transfer}{A cutaway at $b_v=R$, $b_w=0$. The end of $U=S_u(1)$
+leaves a gap at $q_u=2$. The middle of $V=T_v^+$ slides into the gap
+and can pass the tip of $K_v$. Here $(u,v,w)=(z,x,y)$ and the numbers
+give $q_u$.}
+
+\term{Negative ray.} For $\sigma=-$ we have $u=x$ or $y$. Slide $K_v$
+one voxel along $-u$. At $0<|b_v|<n$ its arms move from $q_u=0$ to
+$-1$ in the space just freed. Its two central cells can follow because
+both have $h_w=1$. They are $001,011$ for $K_y$ and $100,101$ for $K_z$
+in $xyz$ order. Each solid end extends into free space and now occupies
+$q_u=-1,0$. Thus both $T_v^\pm$ can leave along their signed $v$ rays
+without a preliminary shift. Their middles pass the tips at $q_u=1$
+and their ends start on the shell.
+
+\term{The other two pairs.}
+After removing the first pair, undo the temporary shifts of the
+surviving bars in reverse order. Slide the key back even if the opening
+was a turn, since the two openings agree. The return paths are clear
+because we have only removed material. With $T_v^+$ absent, apply the
+positive rule on $v$ to remove $T_w^\pm$, then on $w$ to remove $T_u^\pm$.
+The key leaves with this last pair. Its envelope fits in the ordinary
+spoke. Undo the stack shift after each pair. Every remaining bar is now
+back in its initial position. At $n=2$ proceed directly to the core.
+
+\newpage
+\subsection{Removing the stacks}
+For $n\ge3$ choose cyclic axes $(u,v,w)$ with $u$ leading. We take the
+$v$ stacks out first. Off the coordinate planes they occupy $|b_v|>m$,
+so moving them outward takes them farther from the $u$ stacks in
+$|b_v|\le m$. Once the $v$ stacks are gone, the $u$ stacks need only
+clear the core and the $w$ stacks in the plane $b_v=0$. We leave the
+$w$ stacks for last.
+
+\term{First the $v$ stacks.}
+Shift $D_u^+$ one step along $+u$. Shift both $D_v^\pm$ one step along
+$+u$, then separate them one at a time along their signed $v$ rays.
+There are three kinds of voxels to check.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item At $b_w=0$ only the middles occur. They move from $q_u=1$ to
+$2$, clear of $K_v$ including its ends. The shifted $D_u^+$ starts at
+$q_u=3$.
+\item For $b_w\ne0$ and $|b_v|\le m$, the stack has only $q_u=0,1$.
+It moves to $1,2$, again clear of both $u$ stacks.
+\item For $b_w\ne0$ and $|b_v|>m$, no $u$ stack occupies this lane
+at any $q_u$. It is free for the entire shift.
+\end{itemize}
+In all three cases $b_v$ stays nonzero, excluding $D_w^\pm,K_u,K_w$.
+The two $v$ stacks stay on opposite sides of $b_v=0$.
+The same clearances hold throughout the outward separations. As $|b_v|$
+increases a lane can pass from the second case to the third, never back.
+Return $D_u^+$ to its original position.
+
+\term{Next the $u$ stacks.}
+Shift $D_w^+$ one step along $+w$. Shift both $D_u^\pm$ one step along
+$+w$ and separate them along their signed $u$ rays. At $b_v=0$ their
+middles move from $q_w=1$ to $2$, between the tips of $K_u$ in
+$q_w=0,1$ and the shifted stack in $q_w\ge3$. At $b_v\ne0$ there is no
+obstacle since $b_u$ stays nonzero and the $v$ stacks have gone. Return
+$D_w^+$ to its original position.
+
+\term{Finally the $w$ stacks.}
+Separate each along $+v$. At $b_u=0$ its middle starts at $q_v=1$,
+ahead of the arm of $K_w$ at $q_v=0$. Elsewhere both $b_u$ and $b_w$
+are nonzero, so no core bar meets the ray. The two stacks have opposite
+signs of $b_w$.
+
+\subsection{The core and the isolated stacks}
+Slide $K_y$ one step along $-x$. Its middle at $q_z=1$ clears the arm
+of $K_x$ at $q_z=0$. Its arms and ends have $b_y\ne0$. Separate $K_z$
+along $-y$. Its middle has $q_x=1$ and now passes even the ends of
+$K_y$, and its arms and ends have $b_z\ne0$. Finally separate $K_y$
+along $+z$. Only its middle shares lanes with $K_x$, which it clears as
+before.
+
+Separate the layers of each isolated stack radially, outermost first.
+They occupy disjoint radial intervals. Within a layer move each crossing
+radially away from the half held by the spoke. Its other blocks miss the
+spoke and distinct crossings lie in distinct lanes. This gives individual
+bars, completing the construction.
+
+\subsection{Number of moves}
+Each separation increases the number of parts by one. Hence $2n^2$
+separations are necessary to end with $2n^2+1$ individual bars.
+Write $\varepsilon=0$ for a positive key site and $1$ for a negative site.
+Our construction takes
+\begin{equation}\label{eq:moves}
+ 2n^2+\begin{cases}6+\varepsilon & n=2,\\
+                   18+\varepsilon & n\ge3.
+      \end{cases}
+\end{equation}
+For $n\ge3$ the first outer pair takes $5+\varepsilon$ moves besides
+the separations, including the opening. Each later outer pair takes three.
+The first two stack pairs each take three and the core takes one.
+At order two the stack shifts and their reversals disappear, as does
+the entire stack stage. Appendix~\ref{sec:words} records these paths.
+Section~\ref{sec:minimum} asks how many moves we can save.
+
+\newpage
+\section{Obstructions to disassembly}\label{sec:block}
+To rule out disassembly it suffices to find two bars that can never
+move relative to one another. For each positive coordinate direction put
+an edge $i\to j$ when a voxel of bar $i$ has a voxel of $j$ one step ahead.
+A set sliding in that direction must contain all its successors. Reversing
+the direction reverses every edge, so a strongly connected set must move
+as a unit along that axis.
+
+Suppose two or more non-key bars induce strongly connected graphs on all
+three axes. Only the key can turn. Until the first relative slide, all contacts
+within the set persist. Strong connectivity then forbids that slide,
+even if we remove every other bar.
+
+For this argument we use the full voxel envelopes at every lattice position.
+After any number of unit slides and quarter-turns the caps are axis-aligned
+and their envelopes still have integer corners. Each envelope voxel contains
+positive material volume for $0\le e\le0.09$, including the pin voxels.
+As all non-key bars consist of full voxels, an envelope overlap at a move
+endpoint always implies physical overlap. This observation also applies
+after a turn about a translated pin.
+
+\subsection{A subset of non-key bars}
+First work in a layout. Keep the three core bars and all spokes except
+those on the negative $z$ ray. We will add certain crossings. For cyclic
+$(u,v,w)$ trace the positive $u$ lane with $h_v=0,h_w=1$ along the axis.
+Between the solid ends of $K_u$ it gives the cycle
+\[
+ K_u\to S_u(-R)\to\cdots\to S_u(-1)\to K_v\to K_w
+ \to S_u(1)\to\cdots\to S_u(R)\to K_u .
+\]
+The central cells of this lane, in $xyz$ order, are
+\[
+\begin{array}{c|ccc}
+ u & x & y & z\\ \hline
+ K_v\ (h_u=0)&001&100&010\\
+ K_w\ (h_u=1)&101&110&011
+\end{array}
+\]
+For $u=z$ replace the omitted negative chain by $K_z\to K_x$ across the
+negative face of cell $000$ at $h_x=h_y=0$. This contact explains the
+exception on the negative $z$ ray.
+
+Each retained $S_w$ runs along $u$. Its two shoulders touch $K_w$ on either
+side of the middle, since both reach $h_v=0$. Each retained $S_v(b)$ receives
+an edge from $K_v$ at its middle, across $h_u=0$ to $h_u=1$. Its forward
+face meets the low $u$ half of block $(1,b,0)$, now in $(u,v,w)$ order.
+If $S_u(1)$ owns this half we have a return edge to the cycle. Otherwise
+add the crossing $C(1,b)$ that owns it. The high half belongs to $S_u(1)$,
+so the return path is
+\[
+ S_v(b)\longrightarrow C(1,b)\longrightarrow S_u(1).
+\]
+When $n=2$ no crossings occur. For $n\ge3$, by~\eqref{eq:depth},
+$S_u(1)$ has positive depth only when $u$ leads. Its depth is then $m$.
+Both arms retain the same side, so each retained $v$ ray needs either
+no crossings or the entire row
+$C(1,\sigma j)$, $1\le j\le m$, where $\sigma=\pm1$ is the sign of the ray.
+
+Along $v$ the low halves form a continuous lane with $q_u=2,q_w=1$.
+Its ends touch the middle and the first solid arm block of $S_u(1)$,
+giving a directed cycle through the row in either direction of travel.
+Along $w$ the two solid shoulders of each crossing touch the high half
+of $S_u(1)$. Thus the selected bars form a strongly connected set on
+all three axes. Replacing any bar outside this set leaves the obstruction
+intact. This excludes the outer negative $z$ spoke and all unselected crossings.
+
+A selected crossing has length $4(n-1-j)+2$. It can take the key only
+if $j=m=n-2$. We treat this remaining possibility next.
+
+\newpage
+\section{One vacancy in a row of crossings}\label{sec:bridge}
+\subsection{A key in the last crossing}
+Replacing the last crossing by the key removes two voxels from its
+middle. In the lane used for the cycle along $v$ in Section~\ref{sec:block},
+this leaves a single gap. The crossings can shift by at most one voxel
+along the row. We show that enough contacts survive to prevent separation.
+
+Let $u$ lead, $m=n-2$, and suppose that the key replaces the last member
+of a required row on the $v$ ray of sign $\sigma$. Write $C_j=C(1,\sigma j)$
+for $1\le j<m$. Let $H$ be the selected bars of Section~\ref{sec:block}
+with the entire affected row removed. Keep the other row if required.
+Discard any unselected bars. This can only allow more motions. Along $v$
+and $w$ the proof still connects $H$ because the omitted row supplied
+return paths only along $u$.
+
+Use coordinates translating with $H$. Along the lane $q_u=2,q_w=1$
+let $t=q_v-1$ for $\sigma=+1$ and $t=-q_v$ for $\sigma=-1$. Block
+$\sigma j$ then covers $t=2j-1,2j$. The middle and first solid arm block
+of $S_u(1)$ bound the lane at $t=0$ and $t=2m+1$. Between them lie
+$m-1$ intervals of length two and the pin, in that order. They occupy
+$2m-1$ of the $2m$ cells.
+
+Our invariant is that $H$ keeps its shape and each $C_j$ moves relative
+to $H$ only along the row. Write $\delta_j$ for its outward displacement
+in voxels from its starting position. The pin stays at
+$q_u=2$, $q_w=0,1$ and $t=2m-1+\delta_m$. Measured from the inner pin
+column, $\delta_m$ completes the sequence of integer offsets
+\[
+ 0\le\delta_1\le\cdots\le\delta_m\le1 .
+\]
+Consider the middle row of Figure~\ref{fig:gap}, where $m=3$.
+The gap lies at $t=3$. The first crossing occupies cells 1 and 2,
+the second occupies cells 4 and 5, and the pin occupies cell 6.
+Thus $(\delta_1,\delta_2,\delta_3)=(0,1,1)$. Each crossing still
+covers the cell underlined in the figure.
+
+Initially all crossing offsets are zero and either value of $\delta_m$
+is possible.
+For $m=1$ the pin is the only occupant between the walls. This is the
+exceptional case in the 19-bar puzzle.
+
+\term{Induction over moves.}
+A $v$ slide translates $H$ as a unit. In its frame the intervals and pin
+cannot pass through a wall or one another. The interval of $C_j$ starts
+at $2j-1+\delta_j$. Nonoverlap forces each offset to be at least the
+preceding one, and the end walls give the two bounds. This works for
+any simultaneously moving subset.
+
+The interval of $C_j$ is either $\{2j-1,2j\}$ or $\{2j,2j+1\}$, so
+it still covers $t=2j$ in its original block. The pin occupies one of
+the last two cells. Thus in the $u$ graph every missing path from
+$S_v(\sigma j)$ to $S_u(1)$ is restored, through the coordinates
+$q_u=1,2,3$, using the pin at $j=m$. The entire set moves together along $u$.
+
+Along $w$ the shoulders of each $C_j$ still flank $S_u(1)$ at $q_u=3$,
+$t=2j$. Only the key could move relative to the set. A relative $w$ step
+brings a cap into $q_w=0$ or $1$. At the pin's $t$ its envelope spans
+$q_u=\{1,2\}$ or $\{2,3\}$, meeting $S_v(\sigma m)$ at 1 or $S_u(1)$ at 3.
+A quarter-turn leaves the pin fixed and the cap in one of the same
+two spans. This completes the induction.
+
+A separation splitting the retained set would allow arbitrarily many
+unit slides in the same direction. The relative displacement of a bar
+on one side from a bar on the other would then grow without bound,
+contradicting the invariant.
+
+\newpage
+\subsection{Why the outward pin cannot start with a slide}\label{sec:outward}
+At a release site keep all bars and use the full axial cycles. Write $u$
+for the radial axis of the key. With the pin outward, the cycle along $u$
+lacks its inward contact at the pin. The cap supplies a replacement.
+For $n\ge3$ at a positive site, consider block $(R-1,1,0)$ in
+$(u,v,w)$ order. If $S_u(R-1)$ owns its high $u$ half, it touches the cap
+of $A$ directly. Otherwise the path is $S_u(R-1)\to C(R-1,1)\to A$.
+At a negative site use the low half of $(1-R,1,0)$ and reverse the path.
+Along $v$ the caps still flank $K_u$, and along $w$ the pin touches
+$K_u$ and the solid end of $S_w(1)$.
+
+For $n=2$ at a positive site the path $K_v\to S_v(1)\to A\to K_u$ uses
+the cap for entry to $A$ and the pin for exit. The branch
+$K_v\to K_w\to K_u$ retains $K_w$, whose central cell
+$(h_u,h_v,h_w)=(1,0,0)$ touches $K_u$. At a negative site the cap touches
+$K_v$ directly. The two transverse contacts persist as above.
+
+For each crossing choose cyclic axes $(u,v,w)$ afresh so that its middle
+is at $(a,b,0)$ in that order. It touches its spoke on both sides along
+$w$. Along $u$ and $v$ the lanes through its middle reach solid
+spoke ends on both sides. The fixed nonzero transverse coordinate has
+magnitude at most $n-2$, so the lanes miss both the central and outer
+vacancies. The filled lanes give directed paths from and back to the
+connected spokes. This proves strong connectivity on all axes. Together
+with Sections~\ref{sec:paths} and~\ref{sec:verify} this proves Theorem~2.\hfill$\square$
+
+\section{Numerical checks}\label{sec:results}
+As a check on Theorem~1 we allowed every ordinary length and depth in one
+exact-cover matrix, after fixing the core and restoring the short bar.
+We imposed no quotas. Each covering of the free voxels contributes its
+multiset of ordinary bars. The search recovered precisely the predicted
+stocks at each order from three through seven. At order seven the five
+layout counts were $786{,}432$, $196{,}608$, $49{,}152$, $12{,}288$ and
+$3{,}072$, totaling $1{,}047{,}552$.
+
+For the documented stock we tested the obstructions of
+Sections~\ref{sec:block} and~\ref{sec:bridge} on the two smallest orders
+covered by Theorem~2.
+At order two both excluded placements leave a rigid subset of non-key
+bars. At order three this test succeeds for 100 of the 120 excluded
+placements. Among the remaining 20 the leading axes $x,y,z$ account for
+8, 4 and 8 cases. There are two choices for the opposite spoke orientation and two
+pin columns per affected crossing. When $y$ leads, omitting the negative
+$z$ spoke leaves just one such site instead of two.
+
+For these 20 cases we enumerated states in a frame that fixes the pin
+by a common translation.
+A slide of a set containing the key is equivalent to moving its complement
+in the opposite direction. We enumerated all nonempty successor-closed
+sets excluding the key. We allowed a turn with a clear endpoint
+even if it collided in transit. By Section~\ref{sec:block} this includes
+every legal move. Even with this extra freedom each graph closed at
+three states, precluding an unbounded separation. This check is
+independent of the pin invariant.
+
+We also checked the selected subsets and outward starts on all layouts
+of orders three and four and on four choices of the binary word per
+leading axis and stock at orders five through seven. The 396 layouts
+gave 1,980 outward starts. For the 80 affected rows with a possible key
+we tested all gap positions and cap orientations. All 370 endpoints clear
+of the retained bars passed the contact tests. These finite checks supplement
+the induction in Section~\ref{sec:bridge}.
+
+A separate implementation checked the selected subsets for all 69,564
+choices of stock, leading axis and orientations at orders three through
+six. It found 850 affected rows and checked 3,980 gap positions. Of
+15,920 candidate cap footprints, 4,830 were disjoint from the retained
+bars. In every such case the key was blocked in both directions along
+its pin. Some of these positions may be unreachable in the complete puzzle.
+
+\newpage
+\subsection{Comparison of the enumerations}
+Table~\ref{tab:results} gives the counts for the documented stock.
+For each layout there are $8n-4$ ways to place the key. Five inward
+positions allow slides alone. At $e=0.09$ the corresponding five outward
+positions require a turn, leaving $8n-14$ blocked assemblies per layout.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & Bars & Layouts & Fixed frame & $G_n$ & Slides & Extra turns & Total & Blocked \\
+\midrule
+2 & 9 & 1 & 288 & 12 & 5 & 5 & 10 & 2 \\
+3 & 19 & 12 & 5,760 & 240 & 60 & 60 & 120 & 120 \\
+4 & 33 & 192 & 129,024 & 5,376 & 960 & 960 & 1,920 & 3,456 \\
+5 & 51 & 3,072 & 2,654,208 & 110,592 & 15,360 & 15,360 & 30,720 & 79,872 \\
+6 & 73 & 49,152 & 51,904,512 & 2,162,688 & 245,760 & 245,760 & 491,520 & 1,671,168 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\refstepcounter{table}\label{tab:results}
+{\small\textbf{Table \thetable.} The fixed-frame count distinguishes the 24
+orientations of the puzzle. All other counts are up to rotation.
+The last four columns refer to $e=0.09$. The total includes assemblies
+released by slides alone and those that need a turn. At $e=0$ only the
+first group comes apart.\par}
+
+For orders two through four, a bitset implementation of exact cover, dancing
+links, CP-SAT and BurrTools \cite{bt,cp} all give the same geometric counts.
+For orders five and six we compared the complete lists of assemblies obtained
+by two methods. The bitset search enumerates layouts and then inserts the key
+in each possible position. The CP-SAT search includes the key from the start.
+
+The CP-SAT program independently generates the proper orientations and
+integer translations of each bar and checks the shell bound. It assigns a
+Boolean variable to each placement, with the sum for each type of bar equal
+to the available stock. The selected placements must cover each shell cell
+exactly once and each interior cell at most once. We assign each
+compatible key position to a separate task and require CP-SAT to finish
+enumeration or establish infeasibility.
+
+The programs share the voxel inventory and placement identifiers.
+At both orders their sorted lists agree byte for byte. For each of the 49,152
+layouts at order six we also recovered the leading axis, the 14 binary
+choices and all 44 key positions. This comparison tests the geometric
+enumeration. Section~\ref{sec:verify} proves disassembly directly.
+
+\subsection{Reproducing the checks}
+The following checks of the proofs use only the Python 3.12 standard
+library. In the extracted \texttt{anc/} directory run
+\begin{verbatim}
+python3 count.py && python3 stocks.py
+python3 bridges.py && python3 strings.py && python3 small.py
+python3 construct.py | diff - paths.txt
+python3 replay_paths.py --through 9
+\end{verbatim}
+The first two programs count the documented stock through order six
+and all stocks through order seven. Both use the chord and restoration
+lemmas. Neither uses the depth formula to prune placements.
+The next three check the three-bar paths and obstructions.
+For the longer test of 69,564 layouts run \texttt{python3 obstruction.py}.
+
+The last two commands regenerate the paths and check their translations
+on individual bars. We tested all five sites and, from order three, every
+stock and leading axis with all orientation bits zero or all one.
+The 845 inward starts through order nine gave 102,888 moves including
+87,400 separations. Appendix~\ref{sec:words} gives additional checks.
+Section~\ref{sec:runs} describes the full enumerations.
+
+\newpage
+\section{Minimum and maximum disassembly distances}\label{sec:minimum}
+Every complete disassembly takes exactly $2n^2$ separations. The only
+moves we can save are unit slides and quarter-turns, which we call
+\emph{adjustments}. In Section~\ref{sec:verify} we often moved one group
+aside to let another pass and then put the first group back. What if
+we slide several groups together and leave them where they land?
+
+\term{Theorem 3 (extremal distances).}
+Fix an admissible stock and an inset in the stated range. For each
+assemblable start let $d$ be its shortest disassembly length in the model
+of Section~\ref{sec:motion}. Within each column below take the extrema
+over layouts and release sites. The outward column applies only for
+$e\ge e_*$.
+\[
+\begin{array}{lcc}
+\toprule
+ &\text{Inward pin}&\text{Outward pin}\\ \midrule
+\min d\quad(n\ge2)&2n^2+1&2n^2+2\\
+\max d\quad(n=2)&2n^2+2&2n^2+3\\
+\max d\quad(n\ge3)&2n^2+3&2n^2+4\\
+\bottomrule
+\end{array}
+\]
+For example, we need 50 separations to take apart the 51-bar puzzle.
+With sufficient clearance, the easiest starts need just one more move
+and the hardest need four. Both extremes occur in each of the three
+stocks. Section~\ref{sec:individual} gives the distance from each start.
+
+\subsection{Paths with at most three slides}
+Appendix~\ref{sec:short} gives the paths. Their first slide includes the
+inward key. For an outward start, turn the key first and then slide the
+remaining members of the first group. The two openings agree by
+Figure~\ref{fig:pins}. The table below counts slides for the inward starts.
+\[
+\begin{array}{c|ccccc}
+\text{Order or leading axis}&-x&-y&+x&+y&+z\\ \hline
+ n=2&1&1&2&2&2\\
+ x&1&2&2&3&2\\
+ y&1&2&3&2&2\\
+ z&1&1&2&3&2
+\end{array}
+\]
+For example, take $x$ leading and the key at $+y$. The first slide along
+$+y$ carries the key, the positive $y$ stack and both outer $z$ spokes.
+The spokes leave together along $-x$ and separate from one another.
+A slide along $+z$ then frees the outer $x$ spokes. Finally the negative
+$x$ stack and $K_y$ slide together along $-x$. All remaining moves are
+separations.
+
+We found the rows by searching at orders two and four. The program
+\texttt{discover.py} keeps stacks intact and takes available separations
+first. These choices serve only to find paths. How can we tell whether
+a path found on a small puzzle works for every allowed $n,m$? Enclose
+each group in a union of rectangular boxes. If the boxes clear one
+another, so do the bars inside them. The boxes use
+inclusive voxel indices. Write $I_j=[2,2j+1]$ and reflect it by $q\mapsto
+1-q$ for a negative coordinate. In local order $(u,v,w)$ put
+$U=[0,1]$. Write $J$ for the signed radial interval $I_{n-2}$ of a stack
+or the single block $[2R,2R+1]$ of an outer spoke, reflected if needed.
+
+\newpage
+\subsection{Checking a path by interval comparisons}\label{sec:intervals}
+Use the following boxes. Where a free coordinate can have either sign,
+include both choices independently.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Keep the core exact. Use the central cells of Section~\ref{sec:core},
+the arms $I_{n-1}\times U\times\{0\}$ and the ends
+$[2n,2n+1]\times U\times U$, on both sides of the center.
+\item Use $J\times U\times\{1\}$ for the middle of each group on a
+ray. For the inward key keep only the nearer index of $J$.
+Use $J\times I_j\times U$ for the arms, with $j=1$ for an outer spoke
+and $j=n-1$ for a stack.
+\item For a stack on the leading axis add
+$J\times I_m\times I_{n-2}$. On the next axis in cyclic order add
+$J'\times I_{n-2}\times I_{n-2}$, where $J'$ is the signed interval
+$[2m+2,2n-3]$. An interval with lower endpoint above its upper endpoint
+is empty. On the third axis no more boxes are needed.
+\end{itemize}
+The layer description in Section~\ref{sec:paths} proves containment.
+Indeed each nonzero block coordinate off the planes has magnitude at most
+$n-2$. We can drop the bound on their sum. This enlarges the boxes but
+does not obstruct any of the listed moves.
+
+We can check all the orders at once by choosing two independent
+parameters. For $n\ge3$ write $m=1+p$, $n=3+p+r$ with $p,r\ge0$.
+Encode an endpoint $a+bp+cr$ by $(a,b,c)$. For $n=2$ use constants.
+A difference is strictly positive throughout the range if its constant
+term is positive and both other coefficients are nonnegative. This gives
+the following check of every row of Appendix~\ref{sec:short}.
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Start with one part and zero offsets. For each token find the part
+containing the indicated nonempty proper subset. Compare every box of
+that subset with every box of its complement in this part.
+\item Apply the current offsets and the first unit of travel. Find a
+coordinate on which one lower endpoint exceeds the other upper endpoint
+by the coefficient test. For a separation along that coordinate, accept
+only the ordering in which further travel increases the gap.
+\item For a slide update the offsets. For a separation replace the part
+by its two children. At the end each group must be alone.
+\end{enumerate}
+The 20 rows pass all $59{,}351$ box comparisons. Replacing the first slide
+by a key-only slide and the residual slide gives $60{,}833$ successful
+comparisons. The key-only slide represents the endpoint of the turn
+proved in Section~\ref{sec:paths}. The file \texttt{short.py} implements
+these finite arithmetic checks. Section~\ref{sec:verify} covers travel
+between integer positions and the final splits within each stack.
+This proves the upper bounds, including the one-slide paths at $-x$.
+
+\newpage
+\subsection{Why the hardest starts need every adjustment}\label{sec:hardest}
+Could we save another move by splitting a stack earlier? To prove
+the lower bounds we allow arbitrary moving subsets, including parts
+of stacks. A unit slide can be blocked only by a bar immediately
+ahead. A separation can be blocked anywhere along the lane.
+
+In a \emph{ray graph} put $i\to j$ when a voxel of $j$ is anywhere
+ahead of one of $i$ in the same lane. A separation preserves every
+strongly connected set of that graph. For a unit slide we use the
+adjacent contacts of Section~\ref{sec:block} instead.
+
+\term{The core must slide.}
+On each axis the solid tips of the corresponding core bar bracket
+voxels of both other bars. Thus the core alone is strongly connected
+in each ray graph. Its first relative motion must be a slide.
+The following adjacent contacts suffice. We write
+the core bars by their axes.
+\[
+\begin{array}{c|ccc}
+\text{Direction}&+x&+y&+z\\ \hline
+\text{Edges}&x\leftrightarrow z,\ y\to z&
+ x\leftrightarrow y,\ z\to x&x\to y\to z\to x
+\end{array}
+\]
+These follow from the central cells and the first arm voxels.
+Up to translating the whole part, only $K_y$ along $-x$ or $K_z$
+along $-y$ can be first. The outward pin also requires its initial turn.
+This proves the minima.
+
+\term{Two rows block both choices.}
+Put the key at $+y$, with $x$ leading if $n\ge3$. Consider the inward
+start or the state just after the obligatory outward turn. On both
+negative rays $u=x,y$, with $(u,v,w)$ cyclic, we have the adjacent path
+\[
+ K_u\to S_u(-R)\to\cdots\to S_u(-1)\to K_v .
+\]
+Together with the core edges this forbids both relative slides until
+one row is disturbed. No separation can intervene initially. To see
+this, start with the core in the ray graphs and add all spokes.
+Each spoke is bracketed radially by the tips of $K_u$ and brackets
+$K_u$ along its length with its shoulders. In the third direction $+w$
+its middle lies between $K_u$ and the arm of $S_w(1)$. At the key use
+the radial index shared by pin and caps, also after the turn. Each
+crossing brackets its spoke's retained half along its length. In the
+two transverse directions the crossing lies between solid spoke ends
+on opposite sides of the corresponding plane lanes. These ray comparisons can skip gaps.
+This already proves the claimed maximum at order two.
+
+\term{One adjustment still leaves both rows.}
+For $n\ge3$ retain the core, both negative rows and $S_x(1),S_y(1),S_z(1)$.
+A turn changes none of these bars. During an $x$ or $z$ slide they
+move together. Indeed the full axial cycle on that axis is intact.
+The other retained spokes attach by their shoulders or through the
+middle and the return path of Section~\ref{sec:block}. For $x$ the return
+may use a crossing of $S_x(1)$, and for $z$ the return is direct.
+None of these paths needs the key.
+
+\newpage
+\subsection{The remaining direction}\label{sec:remaining}
+In a $y$ slide the negative $y$ row is tied to the core by the same
+path and core edges. Every $x$ spoke is tied to $K_x$ by its shoulders.
+To fix $S_z(1)$ we use the last $x$ layer that has a crossing.
+Put $a=n-2$. Its cut depth is one because $x$ leads. In direction $+y$
+there is a path
+\[
+ S_z(1)\ \longrightarrow\ C(a,1)\ \longrightarrow\ S_x(a).
+\]
+\fig{.90}{contact}{The three bars in the path at order three. The section at right
+passes through the middle half of the crossing at $b_x=a=n-2$. The labels
+give block coordinates. The arrows mark the contacts that keep the $z$ spoke
+from advancing on its own along $+y$.}
+
+Follow the upper arrow in Figure~\ref{fig:contact}. The arm of
+$S_z(1)$ fills $(a,0,1)$ because $t_z(1)=0$ when $x$ leads.
+It touches the solid end of $C(a,1)$ at $(a,1,1)$. The lower arrow
+shows where the same crossing meets $S_x(a)$. The middle half of
+$C(a,1)$ in $(a,1,0)$ touches the solid end of $S_x(a)$ at $(a,2,0)$.
+The edge $K_z\to S_z(1)$ closes the path through the core.
+Thus neither choice of cut orientation affects the path.
+
+Of the retained bars only $S_y(1)$ can move relative to the core.
+The edge $K_x\to S_y(1)$ permits at most one step
+along $+y$. Whether it stays or steps, it still covers one radial
+index of its original block. The retained set therefore remains
+strongly connected in each ray graph. Indeed the same tip, shoulder
+and middle comparisons apply using the surviving index. For the
+middle of any retained $S_u(j)$ the required arm of $S_w(1)$ still
+covers that radial block, even if only one half of it belongs to the
+spoke. The cut is perpendicular to the ray, so either retained half
+meets the same lane. In particular, the shifted
+$S_y(1)$ still has shoulders on both sides of $K_y$ at $q_y=3$.
+Its middle still lies between $K_y$ and $S_x(1)$ along $x$. As an
+obstacle for $S_z(1)$ along $y$, its arm has only moved farther ahead.
+
+Consequently no sequence of separations can divide the retained set.
+Both negative rows are still in place, so the second adjustment cannot
+move the core bars relative to one another either. A third adjustment
+is necessary. The outward start needs its turn in addition. The row
+\texttt{xY+} attains both bounds, proving Theorem~3.\hfill$\square$
+
+\newpage
+\input{individual}
+
+\newpage
+\section{Interpretation of the counts}\label{sec:meaning}
+For the 9-, 19- and 33-bar puzzles, Ishino reports 5, 60 and 960 solutions
+with rotation and none without rotation \cite{ishino}. These three positive
+counts agree with the numbers of assemblies that require a turn in our model
+at $e=0.09$. For the same puzzles we find a further 5, 60 and 960 assemblies
+that come apart by sliding alone, counts that we confirmed in BurrTools
+with rotations disabled.
+
+The nine-bar path \texttt{sZ+} in Appendix~\ref{sec:words} illustrates the
+difference. The inward key is already free to slide along positive $z$.
+If the original table included only arrangements that were locked against
+an initial slide, it would exclude this example and all the other inward
+starts. The table specifies neither such a restriction nor the clearance
+at the caps, so the agreement on the turn counts leaves the convention
+undetermined.
+
+The three-bar puzzle consists of $K_x$ and two bars with congruent voxel
+envelopes. The latter occupy the $K_y$ and $K_z$ positions of
+Figure~\ref{fig:core}, but only one has a round pin. We distinguish the
+two assignments. Both admit disassembly in our model. Positive angles
+follow the right-hand rule about the positive axis. The following moves
+give witnesses at zero inset.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item With the key on $y$, turn it by $+90^\circ$ about its pin. Remove
+$K_z$ along $-y$, then $K_x$ along $-z$.
+\item With the key on $z$, turn it by $-90^\circ$ about its pin. Remove
+$K_y$ along $+z$, then $K_x$ along $+y$.
+\end{itemize}
+Both cap slabs are clear of all other bars throughout either turn. The
+table reports one solution. We treat order one separately in Theorem~4.
+
+\subsection{Dependence on the stock and motion model}
+For the documented stock with $n\ge3$ and $e=0.09$, exactly
+$5L_n=60\cdot16^{n-3}$ assemblies require a turn. The number of
+assemblies depends on the stock, but the fraction that come apart is
+the same for every admissible stock of a given order. Indeed, for any
+stock with $L$ layouts at order $n\ge2$, Theorem~2 gives
+\[
+ \frac{\text{assemblies that come apart}}{\text{geometric assemblies}}
+  =\frac{10L}{(8n-4)L}=\frac{10}{8n-4}
+ \qquad(e=0.09).
+\]
+The three 51-bar stocks give us $3{,}072$, $768$ and $192$ layouts.
+The first admits sixteen times as many layouts as the last.
+Yet at $e=0.09$ exactly $5/18$ of the assemblies come apart in
+each stock. We can see why by looking at just one layout.
+Of the 18 places the key fits, the same five let us take the puzzle
+apart again, and both pin positions work at each.
+
+As $n$ increases, the number of sites grows while only five permit
+release. Below the threshold~\eqref{eq:cut} only the inward starts
+work, halving the fraction.
+
+Ishino's table uses the label $P_2$ at several lengths \cite{ishino}.
+Interpreting it as a fixed depth of two at length 18 in order six would
+give 3,029 voxels for a target of 3,016. The intended meaning of that label
+is uncertain. We use the two $P_3$ bars of length 18 shown in Fig.~3 of
+\cite{order6}. In \cite{general} we use the axis specified by the plane and
+the coordinates where a letter differs, and the explicit group-II pair at
+distance one in part 3 of \cite{general} in preference to the overlapping generic range.
+
+The clearance in~\eqref{eq:cut} applies to rigid square caps turning about
+a fixed pin, with contact allowed and friction ignored. The value $e=0.09$
+used in Table~\ref{tab:results} is a parameter of that model. Applying the
+result to a wooden puzzle would require measuring the pin and caps and
+checking which motions the fit permits. Fractional slides, other pivots and
+coordinated rotations lie outside the model.
+
+\newpage
+\section{Computational record}\label{sec:runs}
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+Bars & Search & Workers & Tasks & Seconds & Peak MiB & Rows \\
+\midrule
+\runrows
+\bottomrule
+\end{tabular}
+\end{center}
+\refstepcounter{table}
+{\small\textbf{Table \thetable.} Search runs on an AMD Ryzen 9 5950X with 64 GB of RAM,
+Ubuntu 24.04 and Python 3.12.16. Peak memory is the largest value recorded for
+one worker. The elapsed times include different amounts of setup and output
+work, which limits direct comparison of the two solvers.\par}
+
+Both searches fix the asymmetric core bar. The bitset search divides the
+work by partial placement. At each branch it picks a cell with few
+remaining options.
+Each placement eliminates overlapping choices and any type whose stock has
+run out. For 73 bars the CP-SAT program finds 69,288 placements inside the
+target. Of these, 2,448 attain the shell bound before we fix the core.
+
+The directory \texttt{anc/replay/} contains the programs and original partition
+manifests. Install OR-Tools 9.15.6755 as in \texttt{anc/README.txt}. In
+\texttt{anc/replay/}, run \texttt{python3 replay.py both} to regenerate the inputs,
+enumerate both orders, compare each row and check the layout codes.
+Use \texttt{benchmarks} or \texttt{burrtools} in place of \texttt{both} for the smaller
+comparisons. The latter needs the pinned build \cite{bt}.
+
+\smallskip
+{\small\emph{Tool use.} OpenAI Codex assisted with literature searches,
+mathematical arguments, software implementation, computational checks,
+figures and drafting.\par}
+
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{rob} R. Stegmann. \source{https://robspuzzlepage.com/interlocking.htm}{Rob's Puzzle Page, Interlocking Puzzles}.
+See \emph{Japanese Pagoda (or Crystal) Burrs}. Historical references cited through this survey.
+\bibitem{ishino} K. Ishino. \source{https://puzzlewillbeplayed.com/GreatPagoda/}{Great Pagoda}. Puzzle Will Be Played. Inventory and solution tables.
+\bibitem{nine} K. Ishino. \source{https://puzzlewillbeplayed.com/GreatPagoda/solution9.html}{Great Pagoda, nine-piece solution}. Puzzle Will Be Played.
+\bibitem{archive} Internet Archive. \source{https://web.archive.org/web/20130328140518id_/http://puzzlewillbeplayed.com:80/GreatPagoda/}{Capture of Ishino's Great Pagoda page}, 28 March 2013.
+See the HTML source, line 173, in the table for 51 pieces.
+\bibitem{stock} INFINITY. \source{https://infinity.weblog.to/archives/32067695.html}{Wooden puzzles (8), Great Pagoda, $M=2n^2+1$ bars}.
+31 December 2022. Japanese, translated title.
+\bibitem{order6} INFINITY. \source{https://infinity.weblog.to/archives/32564694.html}{Great Pagoda, continuation 1}.
+8 January 2023. Japanese. See Fig.~3 for the 73-bar design.
+\bibitem{general} INFINITY. \source{https://infinity.weblog.to/archives/32683250.html}{Great Pagoda, continuation 2}.
+8 February 2023. Japanese. See groups 1--3 for the general stock.
+\bibitem{cutler} B. Cutler. \source{https://billcutlerpuzzles.com/docs/CA6PB/index.html}{A Computer Analysis of All 6-Piece Burrs}.
+Chapters III, IV and \source{https://billcutlerpuzzles.com/docs/CA6PB/anything_else.html}{VII}, online edition, 1994 and 2000.
+\bibitem{knuth} D. E. Knuth. Dancing links. 2000. \source{https://arxiv.org/abs/cs/0011047}{arXiv:cs/0011047}.
+\bibitem{desia} Z. Wang, P. Song and M. Pauly. DESIA: A general framework for designing interlocking assemblies.
+\emph{ACM Trans. Graph.} 37(6), art.~191, 2018. \source{https://doi.org/10.1145/3272127.3275034}{doi:10.1145/3272127.3275034}.
+\bibitem{chen} R. Chen, Z. Wang, P. Song and B. Bickel. Computational design of high-level interlocking puzzles.
+\emph{ACM Trans. Graph.} 41(4), art.~150, 2022. \source{https://doi.org/10.1145/3528223.3530071}{doi:10.1145/3528223.3530071}.
+\bibitem{z3} L. de Moura and N. Bj{\o}rner. \source{https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/}{Z3: An efficient SMT solver}.
+\emph{TACAS}, 2008, pp.~337--340.
+\bibitem{cvc} H.~Barbosa et al. cvc5: A versatile and industrial-strength SMT solver.
+\emph{TACAS}, 2022, pp.~415--442. \source{https://doi.org/10.1007/978-3-030-99524-9_24}{doi:10.1007/978-3-030-99524-9\_24}.
+\bibitem{bt} BurrTools contributors. \source{https://github.com/burr-tools/burr-tools/tree/18ad9f57c8bda26bce75667b8e4a28c879ca4b02}{BurrTools, maintained fork}, revision \texttt{18ad9f57c8bd}.
+C++ engine and Python bindings.
+\bibitem{cp} Google. \source{https://developers.google.com/optimization/cp/cp_solver}{OR-Tools, CP-SAT solver}. Enumeration of all solutions.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\appendix
+\section{Disassembly paths}\label{sec:words}
+At a fixed order the key site determines how we remove the outer spokes.
+The other bars are then back in place. For $n\ge3$ only the leading axis
+determines the remaining group moves. Neither part depends on $m$ or
+the arm orientations. Split isolated stacks as in Section~\ref{sec:verify}.
+
+\term{Reading the paths.}
+For $n\ge3$ choose \texttt{p} and the key site, then append
+\texttt{fx}, \texttt{fy} or \texttt{fz} according to the leading axis.
+For $n=2$ use \texttt{s} and the site, then \texttt{fs}. Unlabeled lines
+continue the preceding row. The rows assume an inward pin. For an outward
+pin substitute the turn in Figure~\ref{fig:pins} for the first slide if it clears.
+
+Each move gives a sign, an axis (lowercase for a unit slide, uppercase
+for separation) and a hexadecimal mask. From bit zero the groups are
+\par{\centering\texttt{X+ X+k X- X-k Y+ Y+k Y- Y-k Z+ Z+k Z- Z-k x y z}\par}
+Signed labels mark stacks unless a final \texttt{k} marks an outer spoke.
+Lowercase letters mark core bars. At order two omit stacks and renumber
+the bits. Thus \texttt{sZ+} slides the key and then both outer $x$ spokes
+along $+z$ before separating the spokes along $\pm x$.
+\begingroup
+\fontsize{10}{10.5}\selectfont
+\input{paths}
+\endgroup
+
+\term{Example.}
+For the documented 51-bar stock with $x$ leading and the inward key
+at $-y$, use \texttt{pY-} followed by \texttt{fx}. The outer pairs leave
+in order $z,x,y$ and the stack pairs in order $y,x,z$. Counting the
+splits inside the stacks, we use 50 separations and 19 slides, for
+69 moves in all. In \texttt{anc/}, run \texttt{python3 witness.py example51.json}
+to check the starting voxels and all 69 moves.
+
+The 50 separations are unavoidable. We can be more economical with
+the slides. From the very same start, row \texttt{xY-} in
+Appendix~\ref{sec:short} gets by with just two, giving the minimum
+of 52 moves (Theorem~4).
+
+\term{Independent checks.}
+The initial search used the documented stock. For the general paths we
+asked Z3~\cite{z3} and cvc5~\cite{cvc} whether two voxels of a moving
+and a stationary bar in the same part could coincide after translation.
+We left $n\ge3$, $1\le m\le n-2$ and the positive integer separation
+distance free. Z3 checked 2,103 distinct queries among 4,695 pairs.
+The second program checked all 4,695 independently and 410 more at
+order two. Neither found a collision. Section~\ref{sec:verify} proves
+the construction without either solver.
+
+\newpage
+\section{Paths for the extremal bounds}\label{sec:short}
+Choose a row by leading axis (\texttt{s} at order two) and key site.
+These paths attain the bounds of Section~\ref{sec:minimum}. For the
+shortest path from a particular start, apply the substitutions in
+Section~\ref{sec:faster}. Each token specifies a sign, an axis and a set of groups. As in
+Appendix~\ref{sec:words}, a lowercase axis means a unit slide and an
+uppercase axis means a separation. The group names are fixed at all
+orders. Omit stacks at order two.
+\[
+\begin{array}{c|cccc|cccc|cccc|ccc}
+ &\multicolumn{4}{c|}{x}&\multicolumn{4}{c|}{y}&\multicolumn{4}{c|}{z}
+ &\multicolumn{3}{c}{\text{Core}}\\
+\text{Code}&\mathtt A&\mathtt B&\mathtt C&\mathtt D&
+\mathtt E&\mathtt F&\mathtt G&\mathtt H&
+\mathtt I&\mathtt J&\mathtt K&\mathtt L&
+\mathtt x&\mathtt y&\mathtt z\\
+\text{Group}&D_x^+&T_x^+&D_x^-&T_x^-&D_y^+&T_y^+&D_y^-&T_y^-&
+D_z^+&T_z^+&D_z^-&T_z^-&K_x&K_y&K_z
+\end{array}
+\]
+\begingroup
+\fontsize{9.6}{12.5}\selectfont
+\input{short}
+\endgroup
+\term{Example.}
+The row \texttt{xY+} begins with \texttt{+yEFJL}. Move $D_y^+,T_y^+,
+T_z^+,T_z^-$ together one voxel along $+y$. For an outward pin, first
+turn $T_y^+$ and then execute \texttt{+yEJL}. Continue in either case
+with \texttt{-XJL}, separating the two $z$ spokes from the rest.
+Then \texttt{+XJ} separates these two spokes. After the last token
+split each isolated stack as in Section~\ref{sec:verify}.
+
+\term{Verification.}
+In \texttt{anc/} run
+\begin{verbatim}
+python3 -S short.py
+python3 -S short_replay.py --through 9
+python3 -S witness.py short51.json
+python3 -S witness.py turn51.json
+\end{verbatim}
+The first command checks the intervals of Section~\ref{sec:minimum}.
+The second replays both versions of the paths on individual bars in the
+same sample as Section~\ref{sec:results}. It also checks the lower-bound
+contacts on 57 examples. The last two commands independently check
+the 53-move inward and 54-move outward paths for the documented 51-bar
+stock with $x$ leading and the key at $+y$. The checker bounds the entire
+turn at $e=9/100$ by~\eqref{eq:support}. The lower bound proves that
+both paths are shortest.
+\end{document}

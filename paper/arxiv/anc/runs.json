@@ -1,0 +1,46 @@
+[
+  {
+    "order": 5,
+    "engine": "bitset",
+    "workers": 8,
+    "partitions": 192,
+    "seconds": 1.8492878200486302,
+    "worker_peak_kib": 22456,
+    "rows": 110592,
+    "sha256": "ced77648a6bfa23d97e3460b076ca203e3d659dbc8f538884285ab054ee3b431",
+    "manifest": "census.json"
+  },
+  {
+    "order": 5,
+    "engine": "CP-SAT",
+    "workers": 10,
+    "partitions": 180,
+    "seconds": 11.782480783760548,
+    "worker_peak_kib": 99304,
+    "rows": 110592,
+    "sha256": "ced77648a6bfa23d97e3460b076ca203e3d659dbc8f538884285ab054ee3b431",
+    "manifest": "independent.json"
+  },
+  {
+    "order": 6,
+    "engine": "bitset",
+    "workers": 10,
+    "partitions": 192,
+    "seconds": 53.32147110113874,
+    "worker_peak_kib": 36912,
+    "rows": 2162688,
+    "sha256": "346f39b6095e1f134740f86fd435b85cc7855bc20d014cce7d8b4c266836e11a",
+    "manifest": "census6.json"
+  },
+  {
+    "order": 6,
+    "engine": "CP-SAT",
+    "workers": 12,
+    "partitions": 228,
+    "seconds": 453.00902765616775,
+    "worker_peak_kib": 135648,
+    "rows": 2162688,
+    "sha256": "346f39b6095e1f134740f86fd435b85cc7855bc20d014cce7d8b4c266836e11a",
+    "manifest": "independent6.json"
+  }
+]

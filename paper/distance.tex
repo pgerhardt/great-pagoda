@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\graphicspath{{paper/arxiv/}}
+\usepackage[width=6.65in,height=9.25in,headheight=15pt,headsep=15pt,footskip=28pt]{geometry}
+
+\definecolor{pine}{HTML}{193F3B}
+\definecolor{sea}{HTML}{10645F}
+\definecolor{stone}{HTML}{475C5C}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-2ex plus -.4ex}{.7ex}{\Large\sffamily\bfseries\color{pine}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-1.2ex plus -.3ex}{.3ex}{\large\sffamily\bfseries\color{pine}}}
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{stone}Great Pagoda\quad Version 1.0.0\hfill Paul Michael Gerhardt}%
+\def\@oddfoot{\hfil\sffamily\color{stone}\thepage\hfil}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\fig}[3]{\par\smallskip\begingroup\centering
+ \includegraphics[width=#1\linewidth]{fig/#2}\par\endgroup
+ \refstepcounter{figure}\label{fig:#2}{\small\textbf{Figure \thefigure.} #3\par}\smallskip}
+\newcommand{\term}[1]{\textbf{\color{pine}#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vv}[1]{\lVert #1\rVert_1}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\source}[2]{\href{#1}{#2}}
+
+% Companion extract. The preprint builder checks these labels in main.aux.
+\newcommand{\paperref}[2]{\newlabel{#1}{{#2}{}}}
+\paperref{eq:cut}{4}
+\paperref{fig:contact}{11}
+\paperref{fig:pins}{8}
+\paperref{sec:block}{10}
+\paperref{sec:hardest}{13.3}
+\paperref{sec:intervals}{13.2}
+\paperref{sec:meaning}{15}
+\paperref{sec:minimum}{13}
+\paperref{sec:motion}{7}
+\paperref{sec:outward}{11.2}
+\paperref{sec:paths}{8}
+\paperref{sec:remaining}{13.4}
+\paperref{sec:results}{12}
+\paperref{sec:short}{B}
+\paperref{sec:verify}{9}
+\setcounter{section}{13}
+\setcounter{figure}{11}
+\begin{document}
+{\small\emph{From Counting assemblies and release sites in the Great Pagoda burr.
+References follow the full paper.}\par}
+\input{paper/arxiv/individual}
+\end{document}

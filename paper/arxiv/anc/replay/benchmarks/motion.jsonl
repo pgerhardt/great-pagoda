@@ -1,0 +1,4 @@
+{"order": 1, "counts": {"turn": 2}, "inset": 0.09, "nodes": 7, "first_slide_impossible": 2, "seconds": 0.000746225006878376, "per_second": 2680.1567644676525, "rss_kib": 16948}
+{"order": 2, "counts": {"unresolved": 2, "turn": 5, "slide": 5}, "inset": 0.09, "nodes": 134, "first_slide_impossible": 6, "seconds": 0.005867343861609697, "per_second": 2045.2184639316192, "rss_kib": 17460}
+{"order": 3, "counts": {"unresolved": 120, "turn": 60, "slide": 60}, "inset": 0.09, "nodes": 4812, "first_slide_impossible": 120, "seconds": 0.30092002311721444, "per_second": 797.554105950986, "rss_kib": 18996}
+{"order": 4, "counts": {"unresolved": 3456, "turn": 960, "slide": 960}, "inset": 0.09, "nodes": 161712, "first_slide_impossible": 2688, "seconds": 16.80767488805577, "per_second": 319.85387841005945, "rss_kib": 25652}
